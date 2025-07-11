@@ -1,0 +1,9 @@
+# Write your code here
+
+make x = 10
+log(x * 2)
+
+if (x > 5) then
+begin
+  log("X is large!")
+end
