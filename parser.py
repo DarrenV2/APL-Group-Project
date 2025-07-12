@@ -216,8 +216,6 @@ if __name__ == '__main__':
         for i in 1, 10, 1 BEGIN
             log(i)
         END
-    ELSEIF (y < 15 and y > 0) then BEGIN
-        log("y is positive and small")
     END else BEGIN
         log(false)
         log("y is not positive")
@@ -233,7 +231,7 @@ if __name__ == '__main__':
 
     # Parse the input code
     result = parser.parse(code, lexer=lexer)
-    print("Parsing successful!")
+    print("Parsing successful!")    
     # You can print the AST (Abstract Syntax Tree) here if needed
-    # import json
-    # print(json.dumps(result, indent=2))
+    #import json
+    #print(json.dumps(result, indent=2))

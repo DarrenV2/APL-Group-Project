@@ -1,0 +1,33 @@
+#container {
+    min-height: 150px
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f0f2f5;
+}
+
+.container {
+    max-width: 900px;
+}
+
+textarea {
+    min-height: 300px;
+    font-family: monospace;
+}
+
+textarea {
+    background-color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    white-space: pre-wrap;
+    /* Ensures long lines wrap */
+    word-break: break-all;
+    /* Breaks words if necessary */
+}
+
+.error-message {
+    color: #dc2626;
+    /* Red-700 */
+    font-weight: bold;
+}

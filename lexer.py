@@ -137,7 +137,9 @@ def t_NEWLINE(t):
     t.lexer.lineno += len(t.value)
 
 def t_error(t):
-    print(f"Illegal character '{t.value[0]}' at line {t.lineno}")
+    # Only print error for non-whitespace characters
+    if not t.value[0].isspace():
+        print(f"Illegal character '{t.value[0]}' at line {t.lineno}")
     t.lexer.skip(1)
 
 # ────────────────────────────────
