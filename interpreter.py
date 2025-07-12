@@ -8,9 +8,10 @@ from parser import parser
 
 class Interpreter:
     def __init__(self):
-        # Symbol table to store variables and their values
+        # Symbol table to store global variables and their values
         self.symbol_table = {}
-        
+        # Scope stack: each element is a dict for a block scope; bottom is global
+        self.scope_stack = [self.symbol_table]
         # Output buffer to capture log statements
         self.output_buffer = []
 
@@ -62,6 +63,26 @@ class Interpreter:
     # Visitor Methods for AST Nodes
     # ------------------------------------------------------------------
 
+    def lookup(self, var_name):
+        # Search from innermost to outermost scope
+        for scope in reversed(self.scope_stack):
+            if var_name in scope:
+                return scope[var_name]
+        raise NameError(f"Variable '{var_name}' is not defined.")
+
+    def assign(self, var_name, value):
+        # Assign to the innermost scope where the variable exists, else global
+        for scope in reversed(self.scope_stack):
+            if var_name in scope:
+                scope[var_name] = value
+                return
+        # If not found, assign to the innermost (top) scope
+        self.scope_stack[-1][var_name] = value
+
+    def declare(self, var_name, value):
+        # Always declare in the innermost (top) scope
+        self.scope_stack[-1][var_name] = value
+
     def visit_program(self, node):
         """
         Visits the 'program' node, which contains a list of statements.
@@ -79,7 +100,7 @@ class Interpreter:
         var_name = node[1]
         expr_ast = node[2]
         value = self.visit(expr_ast)
-        self.symbol_table[var_name] = value
+        self.declare(var_name, value)
 
     def visit_assignment(self, node):
         """
@@ -88,10 +109,8 @@ class Interpreter:
         # Node structure: ('assignment', 'variable_name', expr_ast)
         var_name = node[1]
         expr_ast = node[2]
-        if var_name not in self.symbol_table:
-            raise NameError(f"Variable '{var_name}' not declared before assignment.")
         value = self.visit(expr_ast)
-        self.symbol_table[var_name] = value
+        self.assign(var_name, value)
 
     def visit_binop(self, node):
         """
@@ -125,9 +144,7 @@ class Interpreter:
         """
         # Node structure: ('id', 'identifier_name')
         var_name = node[1]
-        if var_name not in self.symbol_table:
-            raise NameError(f"Variable '{var_name}' is not defined.")
-        return self.symbol_table[var_name]
+        return self.lookup(var_name)
 
     def visit_uminus(self, node):
         """
@@ -160,6 +177,17 @@ class Interpreter:
         """
         # Node structure: ('boolean_literal', value)
         return node[1] # Value is already True/False from lexer
+
+    def visit_concat(self, node):
+        left, right = node[1:]
+
+        if not isinstance(left, str):
+            left = self.visit(left)
+
+        if not isinstance(right, str):
+            right = self.visit(right)
+
+        return str(left) + str(right)
 
     def visit_log(self, node):
         """
@@ -229,8 +257,14 @@ class Interpreter:
         """
         # Node structure: ('block', list_of_statements)
         statement_list = node[1]
-        for statement in statement_list:
-            self.visit(statement)
+        # Enter new block scope
+        self.scope_stack.append({})
+        try:
+            for statement in statement_list:
+                self.visit(statement)
+        finally:
+            # Exit block scope
+            self.scope_stack.pop()
 
     def visit_for_loop(self, node):
         """
@@ -249,22 +283,17 @@ class Interpreter:
         if step_val == 0:
             raise ValueError("For loop step cannot be zero.")
 
-        # Store the original value of the iterator if it exists, to restore it later
-        original_iterator_value = self.symbol_table.get(iterator_id)
-
-        current_val = start_val
-        while (step_val > 0 and current_val < end_val) or \
-              (step_val < 0 and current_val > end_val):
-            self.symbol_table[iterator_id] = current_val # Assign current loop value to iterator variable
-            self.visit(loop_block_ast) # Execute the block
-            current_val += step_val
-
-        # Restore the original value of the iterator, or remove it if it was new
-        if original_iterator_value is not None:
-            self.symbol_table[iterator_id] = original_iterator_value
-        else:
-            if iterator_id in self.symbol_table:
-                del self.symbol_table[iterator_id]
+        # Enter loop scope
+        self.scope_stack.append({})
+        try:
+            current_val = start_val
+            while (step_val > 0 and current_val < end_val) or \
+                  (step_val < 0 and current_val > end_val):
+                self.scope_stack[-1][iterator_id] = current_val # Assign current loop value to iterator variable
+                self.visit(loop_block_ast) # Execute the block
+                current_val += step_val
+        finally:
+            self.scope_stack.pop()
 
 
 # --- Example Usage ---

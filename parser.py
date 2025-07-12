@@ -144,6 +144,15 @@ def p_log_value(p):
     else:  # It's an expr
         p[0] = p[1]
 
+def p_log_string_op(p):
+    '''
+    log_value : STRING_LITERAL PLUS log_value
+              | log_value PLUS STRING_LITERAL
+              | expr PLUS STRING_LITERAL
+    '''
+
+    p[0] = ('concat', p[1], p[3])
+
 # ----------------------------------------------------------------------
 # SELECTION (IF STATEMENT)
 # ----------------------------------------------------------------------
