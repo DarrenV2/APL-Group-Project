@@ -48,6 +48,12 @@ monaco.languages.setMonarchTokensProvider("newLang", {
     },
 });
 
+monaco.languages.setLanguageConfiguration("newLang", {
+    autoClosingPairs: [{ open: "begin", close: "end" }],
+    brackets: [["(", ")"]],
+    folding: { markers: { start: /begin/, end: /end/ } },
+})
+
 // Define a new theme that contains only rules that match this language
 monaco.editor.defineTheme("langTheme", {
     base: "vs",

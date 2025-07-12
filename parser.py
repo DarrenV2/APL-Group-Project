@@ -47,8 +47,10 @@ def p_statement_list(p):
 def p_statement(p):
     '''statement : declaration
                  | assignment
+                 | compound_assignment
                  | if_statement
                  | log_statement
+                 | while_statement
                  | for_statement'''
     p[0] = p[1]
 
@@ -63,6 +65,16 @@ def p_declaration(p):
 def p_assignment(p):
     '''assignment : IDENTIFIER EQUALS expr'''
     p[0] = ('assignment', p[1], p[3])   # ('assignment', 'variable_name', 'expression_value')
+
+def p_compound_assignment(p):
+    '''
+    compound_assignment : IDENTIFIER PLUS_EQUAL expr
+                        | IDENTIFIER SUB_EQUAL expr
+                        | IDENTIFIER MUL_EQUAL expr
+                        | IDENTIFIER DIV_EQUAL expr
+    '''
+
+    p[0] = ('compound_assignment', p[1], p[2], p[3])
 
 # ----------------------------------------------------------------------
 # ARITHMETIC EXPRESSIONS
@@ -98,6 +110,12 @@ def p_expr_uminus(p):
 # COMPARISON EXPRESSIONS
 # ----------------------------------------------------------------------
 
+def p_comp_wrapped(p):
+    '''
+    comp : LPAREN comp RPAREN
+    '''
+    p[0] = p[2]
+
 def p_comp_binop(p):
     '''comp : comp GREATER_THAN comp
             | comp GREATER_EQUAL comp
@@ -106,6 +124,19 @@ def p_comp_binop(p):
             | comp LESS_EQUAL comp
             | comp NEQ comp'''
     p[0] = ('comparison', p[2], p[1], p[3])  # ('comparison', 'operator', 'left_operand', 'right_operand')
+
+def p_comp_logical(p):
+    '''
+    comp : NOT comp
+         | comp AND comp
+         | comp OR comp
+    '''
+
+    if len(p[1:]) == 2:
+        # not
+        p[0] = ('not', p[2])
+    else:
+        p[0] = ('logical', p[2], p[1], p[3])
 
 def p_comp_expr(p):
     '''comp : expr'''
@@ -182,7 +213,7 @@ def p_block(p):
         p[0] = ('block', [])    # Empty block
 
 # ----------------------------------------------------------------------
-# FOR LOOP
+# LOOPS
 # ----------------------------------------------------------------------
 
 def p_for_statement(p):
@@ -199,6 +230,12 @@ def p_for_range_value(p):
         p[0] = ('integer_literal', p[1])
     elif p.slice[1].type == 'FLOAT_LITERAL':
         p[0] = ('float_literal', p[1])
+
+def p_while_statement(p):
+    '''
+    while_statement : WHILE LPAREN comp RPAREN block
+    '''
+    p[0] = ('while_loop', p[3], p[5])
 
 # ----------------------------------------------------------------------
 # ERROR HANDLING

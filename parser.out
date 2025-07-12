@@ -2,20 +2,12 @@ Created by PLY version 3.11 (http://www.dabeaz.com/ply)
 
 Unused terminals:
 
-    AND
     BREAK
     CONTINUE
-    DIV_EQUAL
     LBRACKET
     LCURL
-    MUL_EQUAL
-    NOT
-    OR
-    PLUS_EQUAL
     RBRACKET
     RCURL
-    SUB_EQUAL
-    WHILE
 
 Grammar
 
@@ -25,113 +17,126 @@ Rule 2     statement_list -> statement
 Rule 3     statement_list -> statement statement_list
 Rule 4     statement -> declaration
 Rule 5     statement -> assignment
-Rule 6     statement -> if_statement
-Rule 7     statement -> log_statement
-Rule 8     statement -> for_statement
-Rule 9     declaration -> MAKE IDENTIFIER EQUALS expr
-Rule 10    assignment -> IDENTIFIER EQUALS expr
-Rule 11    expr -> expr PLUS expr
-Rule 12    expr -> expr MINUS expr
-Rule 13    expr -> expr TIMES expr
-Rule 14    expr -> expr DIVIDE expr
-Rule 15    expr -> expr MOD expr
-Rule 16    expr -> expr EXPO expr
-Rule 17    expr -> LPAREN expr RPAREN
-Rule 18    expr -> INTEGER_LITERAL
-Rule 19    expr -> FLOAT_LITERAL
-Rule 20    expr -> IDENTIFIER
-Rule 21    expr -> MINUS expr
-Rule 22    comp -> comp GREATER_THAN comp
-Rule 23    comp -> comp GREATER_EQUAL comp
-Rule 24    comp -> comp EQ comp
-Rule 25    comp -> comp LESS_THAN comp
-Rule 26    comp -> comp LESS_EQUAL comp
-Rule 27    comp -> comp NEQ comp
-Rule 28    comp -> expr
-Rule 29    comp -> BOOLEAN_LITERAL
-Rule 30    log_statement -> LOG LPAREN log_value RPAREN
-Rule 31    log_value -> STRING_LITERAL
-Rule 32    log_value -> INTEGER_LITERAL
-Rule 33    log_value -> FLOAT_LITERAL
-Rule 34    log_value -> IDENTIFIER
-Rule 35    log_value -> BOOLEAN_LITERAL
-Rule 36    log_value -> expr
-Rule 37    log_value -> STRING_LITERAL PLUS log_value
-Rule 38    log_value -> log_value PLUS STRING_LITERAL
-Rule 39    log_value -> expr PLUS STRING_LITERAL
-Rule 40    if_statement -> IF LPAREN comp RPAREN THEN block
-Rule 41    if_statement -> IF LPAREN comp RPAREN THEN block ELSE block
-Rule 42    if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement
-Rule 43    block -> BEGIN statement_list END
-Rule 44    block -> BEGIN END
-Rule 45    for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
-Rule 46    for_range_value -> IDENTIFIER
-Rule 47    for_range_value -> INTEGER_LITERAL
-Rule 48    for_range_value -> FLOAT_LITERAL
+Rule 6     statement -> compound_assignment
+Rule 7     statement -> if_statement
+Rule 8     statement -> log_statement
+Rule 9     statement -> while_statement
+Rule 10    statement -> for_statement
+Rule 11    declaration -> MAKE IDENTIFIER EQUALS expr
+Rule 12    assignment -> IDENTIFIER EQUALS expr
+Rule 13    compound_assignment -> IDENTIFIER PLUS_EQUAL expr
+Rule 14    compound_assignment -> IDENTIFIER SUB_EQUAL expr
+Rule 15    compound_assignment -> IDENTIFIER MUL_EQUAL expr
+Rule 16    compound_assignment -> IDENTIFIER DIV_EQUAL expr
+Rule 17    expr -> expr PLUS expr
+Rule 18    expr -> expr MINUS expr
+Rule 19    expr -> expr TIMES expr
+Rule 20    expr -> expr DIVIDE expr
+Rule 21    expr -> expr MOD expr
+Rule 22    expr -> expr EXPO expr
+Rule 23    expr -> LPAREN expr RPAREN
+Rule 24    expr -> INTEGER_LITERAL
+Rule 25    expr -> FLOAT_LITERAL
+Rule 26    expr -> IDENTIFIER
+Rule 27    expr -> MINUS expr
+Rule 28    comp -> LPAREN comp RPAREN
+Rule 29    comp -> comp GREATER_THAN comp
+Rule 30    comp -> comp GREATER_EQUAL comp
+Rule 31    comp -> comp EQ comp
+Rule 32    comp -> comp LESS_THAN comp
+Rule 33    comp -> comp LESS_EQUAL comp
+Rule 34    comp -> comp NEQ comp
+Rule 35    comp -> NOT comp
+Rule 36    comp -> comp AND comp
+Rule 37    comp -> comp OR comp
+Rule 38    comp -> expr
+Rule 39    comp -> BOOLEAN_LITERAL
+Rule 40    log_statement -> LOG LPAREN log_value RPAREN
+Rule 41    log_value -> STRING_LITERAL
+Rule 42    log_value -> INTEGER_LITERAL
+Rule 43    log_value -> FLOAT_LITERAL
+Rule 44    log_value -> IDENTIFIER
+Rule 45    log_value -> BOOLEAN_LITERAL
+Rule 46    log_value -> expr
+Rule 47    log_value -> STRING_LITERAL PLUS log_value
+Rule 48    log_value -> log_value PLUS STRING_LITERAL
+Rule 49    log_value -> expr PLUS STRING_LITERAL
+Rule 50    if_statement -> IF LPAREN comp RPAREN THEN block
+Rule 51    if_statement -> IF LPAREN comp RPAREN THEN block ELSE block
+Rule 52    if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement
+Rule 53    block -> BEGIN statement_list END
+Rule 54    block -> BEGIN END
+Rule 55    for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+Rule 56    for_range_value -> IDENTIFIER
+Rule 57    for_range_value -> INTEGER_LITERAL
+Rule 58    for_range_value -> FLOAT_LITERAL
+Rule 59    while_statement -> WHILE LPAREN comp RPAREN block
 
 Terminals, with rules where they appear
 
-AND                  : 
-BEGIN                : 43 44
-BOOLEAN_LITERAL      : 29 35
+AND                  : 36
+BEGIN                : 53 54
+BOOLEAN_LITERAL      : 39 45
 BREAK                : 
-COMMA                : 45 45
+COMMA                : 55 55
 CONTINUE             : 
-DIVIDE               : 14
-DIV_EQUAL            : 
-ELSE                 : 41 42
-END                  : 43 44
-EQ                   : 24
-EQUALS               : 9 10
-EXPO                 : 16
-FLOAT_LITERAL        : 19 33 48
-FOR                  : 45
-GREATER_EQUAL        : 23
-GREATER_THAN         : 22
-IDENTIFIER           : 9 10 20 34 45 46
-IF                   : 40 41 42
-IN                   : 45
-INTEGER_LITERAL      : 18 32 47
+DIVIDE               : 20
+DIV_EQUAL            : 16
+ELSE                 : 51 52
+END                  : 53 54
+EQ                   : 31
+EQUALS               : 11 12
+EXPO                 : 22
+FLOAT_LITERAL        : 25 43 58
+FOR                  : 55
+GREATER_EQUAL        : 30
+GREATER_THAN         : 29
+IDENTIFIER           : 11 12 13 14 15 16 26 44 55 56
+IF                   : 50 51 52
+IN                   : 55
+INTEGER_LITERAL      : 24 42 57
 LBRACKET             : 
 LCURL                : 
-LESS_EQUAL           : 26
-LESS_THAN            : 25
-LOG                  : 30
-LPAREN               : 17 30 40 41 42
-MAKE                 : 9
-MINUS                : 12 21
-MOD                  : 15
-MUL_EQUAL            : 
-NEQ                  : 27
-NOT                  : 
-OR                   : 
-PLUS                 : 11 37 38 39
-PLUS_EQUAL           : 
+LESS_EQUAL           : 33
+LESS_THAN            : 32
+LOG                  : 40
+LPAREN               : 23 28 40 50 51 52 59
+MAKE                 : 11
+MINUS                : 18 27
+MOD                  : 21
+MUL_EQUAL            : 15
+NEQ                  : 34
+NOT                  : 35
+OR                   : 37
+PLUS                 : 17 47 48 49
+PLUS_EQUAL           : 13
 RBRACKET             : 
 RCURL                : 
-RPAREN               : 17 30 40 41 42
-STRING_LITERAL       : 31 37 38 39
-SUB_EQUAL            : 
-THEN                 : 40 41 42
-TIMES                : 13
-WHILE                : 
+RPAREN               : 23 28 40 50 51 52 59
+STRING_LITERAL       : 41 47 48 49
+SUB_EQUAL            : 14
+THEN                 : 50 51 52
+TIMES                : 19
+WHILE                : 59
 error                : 
 
 Nonterminals, with rules where they appear
 
 assignment           : 5
-block                : 40 41 41 42 45
-comp                 : 22 22 23 23 24 24 25 25 26 26 27 27 40 41 42
+block                : 50 51 51 52 55 59
+comp                 : 28 29 29 30 30 31 31 32 32 33 33 34 34 35 36 36 37 37 50 51 52 59
+compound_assignment  : 6
 declaration          : 4
-expr                 : 9 10 11 11 12 12 13 13 14 14 15 15 16 16 17 21 28 36 39
-for_range_value      : 45 45 45
-for_statement        : 8
-if_statement         : 6 42
-log_statement        : 7
-log_value            : 30 37 38
+expr                 : 11 12 13 14 15 16 17 17 18 18 19 19 20 20 21 21 22 22 23 27 38 46 49
+for_range_value      : 55 55 55
+for_statement        : 10
+if_statement         : 7 52
+log_statement        : 8
+log_value            : 40 47 48
 program              : 0
 statement            : 2 3
-statement_list       : 1 3 43
+statement_list       : 1 3 53
+while_statement      : 9
 
 Parsing method: LALR
 
@@ -143,31 +148,41 @@ state 0
     (3) statement_list -> . statement statement_list
     (4) statement -> . declaration
     (5) statement -> . assignment
-    (6) statement -> . if_statement
-    (7) statement -> . log_statement
-    (8) statement -> . for_statement
-    (9) declaration -> . MAKE IDENTIFIER EQUALS expr
-    (10) assignment -> . IDENTIFIER EQUALS expr
-    (40) if_statement -> . IF LPAREN comp RPAREN THEN block
-    (41) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
-    (42) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
-    (30) log_statement -> . LOG LPAREN log_value RPAREN
-    (45) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+    (6) statement -> . compound_assignment
+    (7) statement -> . if_statement
+    (8) statement -> . log_statement
+    (9) statement -> . while_statement
+    (10) statement -> . for_statement
+    (11) declaration -> . MAKE IDENTIFIER EQUALS expr
+    (12) assignment -> . IDENTIFIER EQUALS expr
+    (13) compound_assignment -> . IDENTIFIER PLUS_EQUAL expr
+    (14) compound_assignment -> . IDENTIFIER SUB_EQUAL expr
+    (15) compound_assignment -> . IDENTIFIER MUL_EQUAL expr
+    (16) compound_assignment -> . IDENTIFIER DIV_EQUAL expr
+    (50) if_statement -> . IF LPAREN comp RPAREN THEN block
+    (51) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
+    (52) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
+    (40) log_statement -> . LOG LPAREN log_value RPAREN
+    (59) while_statement -> . WHILE LPAREN comp RPAREN block
+    (55) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
 
-    MAKE            shift and go to state 9
-    IDENTIFIER      shift and go to state 10
-    IF              shift and go to state 11
-    LOG             shift and go to state 12
-    FOR             shift and go to state 13
+    MAKE            shift and go to state 11
+    IDENTIFIER      shift and go to state 12
+    IF              shift and go to state 13
+    LOG             shift and go to state 14
+    WHILE           shift and go to state 15
+    FOR             shift and go to state 16
 
     program                        shift and go to state 1
     statement_list                 shift and go to state 2
     statement                      shift and go to state 3
     declaration                    shift and go to state 4
     assignment                     shift and go to state 5
-    if_statement                   shift and go to state 6
-    log_statement                  shift and go to state 7
-    for_statement                  shift and go to state 8
+    compound_assignment            shift and go to state 6
+    if_statement                   shift and go to state 7
+    log_statement                  shift and go to state 8
+    while_statement                shift and go to state 9
+    for_statement                  shift and go to state 10
 
 state 1
 
@@ -190,32 +205,42 @@ state 3
     (3) statement_list -> . statement statement_list
     (4) statement -> . declaration
     (5) statement -> . assignment
-    (6) statement -> . if_statement
-    (7) statement -> . log_statement
-    (8) statement -> . for_statement
-    (9) declaration -> . MAKE IDENTIFIER EQUALS expr
-    (10) assignment -> . IDENTIFIER EQUALS expr
-    (40) if_statement -> . IF LPAREN comp RPAREN THEN block
-    (41) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
-    (42) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
-    (30) log_statement -> . LOG LPAREN log_value RPAREN
-    (45) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+    (6) statement -> . compound_assignment
+    (7) statement -> . if_statement
+    (8) statement -> . log_statement
+    (9) statement -> . while_statement
+    (10) statement -> . for_statement
+    (11) declaration -> . MAKE IDENTIFIER EQUALS expr
+    (12) assignment -> . IDENTIFIER EQUALS expr
+    (13) compound_assignment -> . IDENTIFIER PLUS_EQUAL expr
+    (14) compound_assignment -> . IDENTIFIER SUB_EQUAL expr
+    (15) compound_assignment -> . IDENTIFIER MUL_EQUAL expr
+    (16) compound_assignment -> . IDENTIFIER DIV_EQUAL expr
+    (50) if_statement -> . IF LPAREN comp RPAREN THEN block
+    (51) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
+    (52) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
+    (40) log_statement -> . LOG LPAREN log_value RPAREN
+    (59) while_statement -> . WHILE LPAREN comp RPAREN block
+    (55) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
 
     $end            reduce using rule 2 (statement_list -> statement .)
     END             reduce using rule 2 (statement_list -> statement .)
-    MAKE            shift and go to state 9
-    IDENTIFIER      shift and go to state 10
-    IF              shift and go to state 11
-    LOG             shift and go to state 12
-    FOR             shift and go to state 13
+    MAKE            shift and go to state 11
+    IDENTIFIER      shift and go to state 12
+    IF              shift and go to state 13
+    LOG             shift and go to state 14
+    WHILE           shift and go to state 15
+    FOR             shift and go to state 16
 
     statement                      shift and go to state 3
-    statement_list                 shift and go to state 14
+    statement_list                 shift and go to state 17
     declaration                    shift and go to state 4
     assignment                     shift and go to state 5
-    if_statement                   shift and go to state 6
-    log_statement                  shift and go to state 7
-    for_statement                  shift and go to state 8
+    compound_assignment            shift and go to state 6
+    if_statement                   shift and go to state 7
+    log_statement                  shift and go to state 8
+    while_statement                shift and go to state 9
+    for_statement                  shift and go to state 10
 
 state 4
 
@@ -225,6 +250,7 @@ state 4
     IDENTIFIER      reduce using rule 4 (statement -> declaration .)
     IF              reduce using rule 4 (statement -> declaration .)
     LOG             reduce using rule 4 (statement -> declaration .)
+    WHILE           reduce using rule 4 (statement -> declaration .)
     FOR             reduce using rule 4 (statement -> declaration .)
     $end            reduce using rule 4 (statement -> declaration .)
     END             reduce using rule 4 (statement -> declaration .)
@@ -238,6 +264,7 @@ state 5
     IDENTIFIER      reduce using rule 5 (statement -> assignment .)
     IF              reduce using rule 5 (statement -> assignment .)
     LOG             reduce using rule 5 (statement -> assignment .)
+    WHILE           reduce using rule 5 (statement -> assignment .)
     FOR             reduce using rule 5 (statement -> assignment .)
     $end            reduce using rule 5 (statement -> assignment .)
     END             reduce using rule 5 (statement -> assignment .)
@@ -245,81 +272,127 @@ state 5
 
 state 6
 
-    (6) statement -> if_statement .
+    (6) statement -> compound_assignment .
 
-    MAKE            reduce using rule 6 (statement -> if_statement .)
-    IDENTIFIER      reduce using rule 6 (statement -> if_statement .)
-    IF              reduce using rule 6 (statement -> if_statement .)
-    LOG             reduce using rule 6 (statement -> if_statement .)
-    FOR             reduce using rule 6 (statement -> if_statement .)
-    $end            reduce using rule 6 (statement -> if_statement .)
-    END             reduce using rule 6 (statement -> if_statement .)
+    MAKE            reduce using rule 6 (statement -> compound_assignment .)
+    IDENTIFIER      reduce using rule 6 (statement -> compound_assignment .)
+    IF              reduce using rule 6 (statement -> compound_assignment .)
+    LOG             reduce using rule 6 (statement -> compound_assignment .)
+    WHILE           reduce using rule 6 (statement -> compound_assignment .)
+    FOR             reduce using rule 6 (statement -> compound_assignment .)
+    $end            reduce using rule 6 (statement -> compound_assignment .)
+    END             reduce using rule 6 (statement -> compound_assignment .)
 
 
 state 7
 
-    (7) statement -> log_statement .
+    (7) statement -> if_statement .
 
-    MAKE            reduce using rule 7 (statement -> log_statement .)
-    IDENTIFIER      reduce using rule 7 (statement -> log_statement .)
-    IF              reduce using rule 7 (statement -> log_statement .)
-    LOG             reduce using rule 7 (statement -> log_statement .)
-    FOR             reduce using rule 7 (statement -> log_statement .)
-    $end            reduce using rule 7 (statement -> log_statement .)
-    END             reduce using rule 7 (statement -> log_statement .)
+    MAKE            reduce using rule 7 (statement -> if_statement .)
+    IDENTIFIER      reduce using rule 7 (statement -> if_statement .)
+    IF              reduce using rule 7 (statement -> if_statement .)
+    LOG             reduce using rule 7 (statement -> if_statement .)
+    WHILE           reduce using rule 7 (statement -> if_statement .)
+    FOR             reduce using rule 7 (statement -> if_statement .)
+    $end            reduce using rule 7 (statement -> if_statement .)
+    END             reduce using rule 7 (statement -> if_statement .)
 
 
 state 8
 
-    (8) statement -> for_statement .
+    (8) statement -> log_statement .
 
-    MAKE            reduce using rule 8 (statement -> for_statement .)
-    IDENTIFIER      reduce using rule 8 (statement -> for_statement .)
-    IF              reduce using rule 8 (statement -> for_statement .)
-    LOG             reduce using rule 8 (statement -> for_statement .)
-    FOR             reduce using rule 8 (statement -> for_statement .)
-    $end            reduce using rule 8 (statement -> for_statement .)
-    END             reduce using rule 8 (statement -> for_statement .)
+    MAKE            reduce using rule 8 (statement -> log_statement .)
+    IDENTIFIER      reduce using rule 8 (statement -> log_statement .)
+    IF              reduce using rule 8 (statement -> log_statement .)
+    LOG             reduce using rule 8 (statement -> log_statement .)
+    WHILE           reduce using rule 8 (statement -> log_statement .)
+    FOR             reduce using rule 8 (statement -> log_statement .)
+    $end            reduce using rule 8 (statement -> log_statement .)
+    END             reduce using rule 8 (statement -> log_statement .)
 
 
 state 9
 
-    (9) declaration -> MAKE . IDENTIFIER EQUALS expr
+    (9) statement -> while_statement .
 
-    IDENTIFIER      shift and go to state 15
+    MAKE            reduce using rule 9 (statement -> while_statement .)
+    IDENTIFIER      reduce using rule 9 (statement -> while_statement .)
+    IF              reduce using rule 9 (statement -> while_statement .)
+    LOG             reduce using rule 9 (statement -> while_statement .)
+    WHILE           reduce using rule 9 (statement -> while_statement .)
+    FOR             reduce using rule 9 (statement -> while_statement .)
+    $end            reduce using rule 9 (statement -> while_statement .)
+    END             reduce using rule 9 (statement -> while_statement .)
 
 
 state 10
 
-    (10) assignment -> IDENTIFIER . EQUALS expr
+    (10) statement -> for_statement .
 
-    EQUALS          shift and go to state 16
+    MAKE            reduce using rule 10 (statement -> for_statement .)
+    IDENTIFIER      reduce using rule 10 (statement -> for_statement .)
+    IF              reduce using rule 10 (statement -> for_statement .)
+    LOG             reduce using rule 10 (statement -> for_statement .)
+    WHILE           reduce using rule 10 (statement -> for_statement .)
+    FOR             reduce using rule 10 (statement -> for_statement .)
+    $end            reduce using rule 10 (statement -> for_statement .)
+    END             reduce using rule 10 (statement -> for_statement .)
 
 
 state 11
 
-    (40) if_statement -> IF . LPAREN comp RPAREN THEN block
-    (41) if_statement -> IF . LPAREN comp RPAREN THEN block ELSE block
-    (42) if_statement -> IF . LPAREN comp RPAREN THEN block ELSE if_statement
+    (11) declaration -> MAKE . IDENTIFIER EQUALS expr
 
-    LPAREN          shift and go to state 17
+    IDENTIFIER      shift and go to state 18
 
 
 state 12
 
-    (30) log_statement -> LOG . LPAREN log_value RPAREN
+    (12) assignment -> IDENTIFIER . EQUALS expr
+    (13) compound_assignment -> IDENTIFIER . PLUS_EQUAL expr
+    (14) compound_assignment -> IDENTIFIER . SUB_EQUAL expr
+    (15) compound_assignment -> IDENTIFIER . MUL_EQUAL expr
+    (16) compound_assignment -> IDENTIFIER . DIV_EQUAL expr
 
-    LPAREN          shift and go to state 18
+    EQUALS          shift and go to state 19
+    PLUS_EQUAL      shift and go to state 20
+    SUB_EQUAL       shift and go to state 21
+    MUL_EQUAL       shift and go to state 22
+    DIV_EQUAL       shift and go to state 23
 
 
 state 13
 
-    (45) for_statement -> FOR . IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+    (50) if_statement -> IF . LPAREN comp RPAREN THEN block
+    (51) if_statement -> IF . LPAREN comp RPAREN THEN block ELSE block
+    (52) if_statement -> IF . LPAREN comp RPAREN THEN block ELSE if_statement
 
-    IDENTIFIER      shift and go to state 19
+    LPAREN          shift and go to state 24
 
 
 state 14
+
+    (40) log_statement -> LOG . LPAREN log_value RPAREN
+
+    LPAREN          shift and go to state 25
+
+
+state 15
+
+    (59) while_statement -> WHILE . LPAREN comp RPAREN block
+
+    LPAREN          shift and go to state 26
+
+
+state 16
+
+    (55) for_statement -> FOR . IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+
+    IDENTIFIER      shift and go to state 27
+
+
+state 17
 
     (3) statement_list -> statement statement_list .
 
@@ -327,1653 +400,2384 @@ state 14
     END             reduce using rule 3 (statement_list -> statement statement_list .)
 
 
-state 15
-
-    (9) declaration -> MAKE IDENTIFIER . EQUALS expr
-
-    EQUALS          shift and go to state 20
-
-
-state 16
-
-    (10) assignment -> IDENTIFIER EQUALS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
-
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
-
-    expr                           shift and go to state 22
-
-state 17
-
-    (40) if_statement -> IF LPAREN . comp RPAREN THEN block
-    (41) if_statement -> IF LPAREN . comp RPAREN THEN block ELSE block
-    (42) if_statement -> IF LPAREN . comp RPAREN THEN block ELSE if_statement
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
-
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
-
-    comp                           shift and go to state 27
-    expr                           shift and go to state 28
-
 state 18
 
-    (30) log_statement -> LOG LPAREN . log_value RPAREN
-    (31) log_value -> . STRING_LITERAL
-    (32) log_value -> . INTEGER_LITERAL
-    (33) log_value -> . FLOAT_LITERAL
-    (34) log_value -> . IDENTIFIER
-    (35) log_value -> . BOOLEAN_LITERAL
-    (36) log_value -> . expr
-    (37) log_value -> . STRING_LITERAL PLUS log_value
-    (38) log_value -> . log_value PLUS STRING_LITERAL
-    (39) log_value -> . expr PLUS STRING_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (11) declaration -> MAKE IDENTIFIER . EQUALS expr
 
-    STRING_LITERAL  shift and go to state 31
-    INTEGER_LITERAL shift and go to state 32
-    FLOAT_LITERAL   shift and go to state 33
-    IDENTIFIER      shift and go to state 34
-    BOOLEAN_LITERAL shift and go to state 35
-    LPAREN          shift and go to state 24
-    MINUS           shift and go to state 23
+    EQUALS          shift and go to state 28
 
-    log_value                      shift and go to state 30
-    expr                           shift and go to state 36
 
 state 19
 
-    (45) for_statement -> FOR IDENTIFIER . IN for_range_value COMMA for_range_value COMMA for_range_value block
+    (12) assignment -> IDENTIFIER EQUALS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    IN              shift and go to state 37
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 30
 
 state 20
 
-    (9) declaration -> MAKE IDENTIFIER EQUALS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (13) compound_assignment -> IDENTIFIER PLUS_EQUAL . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 38
+    expr                           shift and go to state 35
 
 state 21
 
-    (20) expr -> IDENTIFIER .
+    (14) compound_assignment -> IDENTIFIER SUB_EQUAL . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 20 (expr -> IDENTIFIER .)
-    MINUS           reduce using rule 20 (expr -> IDENTIFIER .)
-    TIMES           reduce using rule 20 (expr -> IDENTIFIER .)
-    DIVIDE          reduce using rule 20 (expr -> IDENTIFIER .)
-    MOD             reduce using rule 20 (expr -> IDENTIFIER .)
-    EXPO            reduce using rule 20 (expr -> IDENTIFIER .)
-    MAKE            reduce using rule 20 (expr -> IDENTIFIER .)
-    IDENTIFIER      reduce using rule 20 (expr -> IDENTIFIER .)
-    IF              reduce using rule 20 (expr -> IDENTIFIER .)
-    LOG             reduce using rule 20 (expr -> IDENTIFIER .)
-    FOR             reduce using rule 20 (expr -> IDENTIFIER .)
-    $end            reduce using rule 20 (expr -> IDENTIFIER .)
-    END             reduce using rule 20 (expr -> IDENTIFIER .)
-    RPAREN          reduce using rule 20 (expr -> IDENTIFIER .)
-    GREATER_THAN    reduce using rule 20 (expr -> IDENTIFIER .)
-    GREATER_EQUAL   reduce using rule 20 (expr -> IDENTIFIER .)
-    EQ              reduce using rule 20 (expr -> IDENTIFIER .)
-    LESS_THAN       reduce using rule 20 (expr -> IDENTIFIER .)
-    LESS_EQUAL      reduce using rule 20 (expr -> IDENTIFIER .)
-    NEQ             reduce using rule 20 (expr -> IDENTIFIER .)
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 36
 
 state 22
 
-    (10) assignment -> IDENTIFIER EQUALS expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (15) compound_assignment -> IDENTIFIER MUL_EQUAL . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    MAKE            reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    IDENTIFIER      reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    IF              reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    LOG             reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    FOR             reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    $end            reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    END             reduce using rule 10 (assignment -> IDENTIFIER EQUALS expr .)
-    PLUS            shift and go to state 39
-    MINUS           shift and go to state 40
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 37
 
 state 23
 
-    (21) expr -> MINUS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (16) compound_assignment -> IDENTIFIER DIV_EQUAL . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 45
+    expr                           shift and go to state 38
 
 state 24
 
-    (17) expr -> LPAREN . expr RPAREN
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (50) if_statement -> IF LPAREN . comp RPAREN THEN block
+    (51) if_statement -> IF LPAREN . comp RPAREN THEN block ELSE block
+    (52) if_statement -> IF LPAREN . comp RPAREN THEN block ELSE if_statement
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 46
+    comp                           shift and go to state 40
+    expr                           shift and go to state 42
 
 state 25
 
-    (18) expr -> INTEGER_LITERAL .
+    (40) log_statement -> LOG LPAREN . log_value RPAREN
+    (41) log_value -> . STRING_LITERAL
+    (42) log_value -> . INTEGER_LITERAL
+    (43) log_value -> . FLOAT_LITERAL
+    (44) log_value -> . IDENTIFIER
+    (45) log_value -> . BOOLEAN_LITERAL
+    (46) log_value -> . expr
+    (47) log_value -> . STRING_LITERAL PLUS log_value
+    (48) log_value -> . log_value PLUS STRING_LITERAL
+    (49) log_value -> . expr PLUS STRING_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    MINUS           reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    TIMES           reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    DIVIDE          reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    MOD             reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    EXPO            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    MAKE            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    IDENTIFIER      reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    IF              reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    LOG             reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    FOR             reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    $end            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    END             reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    RPAREN          reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    GREATER_THAN    reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    GREATER_EQUAL   reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    EQ              reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    LESS_THAN       reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    LESS_EQUAL      reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    NEQ             reduce using rule 18 (expr -> INTEGER_LITERAL .)
+    STRING_LITERAL  shift and go to state 45
+    INTEGER_LITERAL shift and go to state 46
+    FLOAT_LITERAL   shift and go to state 47
+    IDENTIFIER      shift and go to state 48
+    BOOLEAN_LITERAL shift and go to state 49
+    LPAREN          shift and go to state 32
+    MINUS           shift and go to state 31
 
+    log_value                      shift and go to state 44
+    expr                           shift and go to state 50
 
 state 26
 
-    (19) expr -> FLOAT_LITERAL .
+    (59) while_statement -> WHILE LPAREN . comp RPAREN block
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    MINUS           reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    TIMES           reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    DIVIDE          reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    MOD             reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    EXPO            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    MAKE            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    IDENTIFIER      reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    IF              reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    LOG             reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    FOR             reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    $end            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    END             reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    RPAREN          reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    GREATER_THAN    reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    GREATER_EQUAL   reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    EQ              reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    LESS_THAN       reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    LESS_EQUAL      reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    NEQ             reduce using rule 19 (expr -> FLOAT_LITERAL .)
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    comp                           shift and go to state 51
+    expr                           shift and go to state 42
 
 state 27
 
-    (40) if_statement -> IF LPAREN comp . RPAREN THEN block
-    (41) if_statement -> IF LPAREN comp . RPAREN THEN block ELSE block
-    (42) if_statement -> IF LPAREN comp . RPAREN THEN block ELSE if_statement
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (55) for_statement -> FOR IDENTIFIER . IN for_range_value COMMA for_range_value COMMA for_range_value block
 
-    RPAREN          shift and go to state 47
-    GREATER_THAN    shift and go to state 48
-    GREATER_EQUAL   shift and go to state 49
-    EQ              shift and go to state 50
-    LESS_THAN       shift and go to state 51
-    LESS_EQUAL      shift and go to state 52
-    NEQ             shift and go to state 53
+    IN              shift and go to state 52
 
 
 state 28
 
-    (28) comp -> expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (11) declaration -> MAKE IDENTIFIER EQUALS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 28 (comp -> expr .)
-    GREATER_THAN    reduce using rule 28 (comp -> expr .)
-    GREATER_EQUAL   reduce using rule 28 (comp -> expr .)
-    EQ              reduce using rule 28 (comp -> expr .)
-    LESS_THAN       reduce using rule 28 (comp -> expr .)
-    LESS_EQUAL      reduce using rule 28 (comp -> expr .)
-    NEQ             reduce using rule 28 (comp -> expr .)
-    PLUS            shift and go to state 39
-    MINUS           shift and go to state 40
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 53
 
 state 29
 
-    (29) comp -> BOOLEAN_LITERAL .
+    (26) expr -> IDENTIFIER .
 
-    RPAREN          reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    GREATER_THAN    reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    GREATER_EQUAL   reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    EQ              reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    LESS_THAN       reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    LESS_EQUAL      reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
-    NEQ             reduce using rule 29 (comp -> BOOLEAN_LITERAL .)
+    PLUS            reduce using rule 26 (expr -> IDENTIFIER .)
+    MINUS           reduce using rule 26 (expr -> IDENTIFIER .)
+    TIMES           reduce using rule 26 (expr -> IDENTIFIER .)
+    DIVIDE          reduce using rule 26 (expr -> IDENTIFIER .)
+    MOD             reduce using rule 26 (expr -> IDENTIFIER .)
+    EXPO            reduce using rule 26 (expr -> IDENTIFIER .)
+    MAKE            reduce using rule 26 (expr -> IDENTIFIER .)
+    IDENTIFIER      reduce using rule 26 (expr -> IDENTIFIER .)
+    IF              reduce using rule 26 (expr -> IDENTIFIER .)
+    LOG             reduce using rule 26 (expr -> IDENTIFIER .)
+    WHILE           reduce using rule 26 (expr -> IDENTIFIER .)
+    FOR             reduce using rule 26 (expr -> IDENTIFIER .)
+    $end            reduce using rule 26 (expr -> IDENTIFIER .)
+    END             reduce using rule 26 (expr -> IDENTIFIER .)
+    RPAREN          reduce using rule 26 (expr -> IDENTIFIER .)
+    GREATER_THAN    reduce using rule 26 (expr -> IDENTIFIER .)
+    GREATER_EQUAL   reduce using rule 26 (expr -> IDENTIFIER .)
+    EQ              reduce using rule 26 (expr -> IDENTIFIER .)
+    LESS_THAN       reduce using rule 26 (expr -> IDENTIFIER .)
+    LESS_EQUAL      reduce using rule 26 (expr -> IDENTIFIER .)
+    NEQ             reduce using rule 26 (expr -> IDENTIFIER .)
+    AND             reduce using rule 26 (expr -> IDENTIFIER .)
+    OR              reduce using rule 26 (expr -> IDENTIFIER .)
 
 
 state 30
 
-    (30) log_statement -> LOG LPAREN log_value . RPAREN
-    (38) log_value -> log_value . PLUS STRING_LITERAL
+    (12) assignment -> IDENTIFIER EQUALS expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    RPAREN          shift and go to state 54
-    PLUS            shift and go to state 55
+    MAKE            reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    IDENTIFIER      reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    IF              reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    LOG             reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    WHILE           reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    FOR             reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    $end            reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    END             reduce using rule 12 (assignment -> IDENTIFIER EQUALS expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
 
 state 31
 
-    (31) log_value -> STRING_LITERAL .
-    (37) log_value -> STRING_LITERAL . PLUS log_value
+    (27) expr -> MINUS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-  ! shift/reduce conflict for PLUS resolved as shift
-    RPAREN          reduce using rule 31 (log_value -> STRING_LITERAL .)
-    PLUS            shift and go to state 56
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! PLUS            [ reduce using rule 31 (log_value -> STRING_LITERAL .) ]
-
+    expr                           shift and go to state 60
 
 state 32
 
-    (32) log_value -> INTEGER_LITERAL .
-    (18) expr -> INTEGER_LITERAL .
+    (23) expr -> LPAREN . expr RPAREN
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-  ! reduce/reduce conflict for PLUS resolved using rule 18 (expr -> INTEGER_LITERAL .)
-  ! reduce/reduce conflict for RPAREN resolved using rule 18 (expr -> INTEGER_LITERAL .)
-    PLUS            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    MINUS           reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    TIMES           reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    DIVIDE          reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    MOD             reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    EXPO            reduce using rule 18 (expr -> INTEGER_LITERAL .)
-    RPAREN          reduce using rule 18 (expr -> INTEGER_LITERAL .)
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! RPAREN          [ reduce using rule 32 (log_value -> INTEGER_LITERAL .) ]
-  ! PLUS            [ reduce using rule 32 (log_value -> INTEGER_LITERAL .) ]
-
+    expr                           shift and go to state 61
 
 state 33
 
-    (33) log_value -> FLOAT_LITERAL .
-    (19) expr -> FLOAT_LITERAL .
+    (24) expr -> INTEGER_LITERAL .
 
-  ! reduce/reduce conflict for PLUS resolved using rule 19 (expr -> FLOAT_LITERAL .)
-  ! reduce/reduce conflict for RPAREN resolved using rule 19 (expr -> FLOAT_LITERAL .)
-    PLUS            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    MINUS           reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    TIMES           reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    DIVIDE          reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    MOD             reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    EXPO            reduce using rule 19 (expr -> FLOAT_LITERAL .)
-    RPAREN          reduce using rule 19 (expr -> FLOAT_LITERAL .)
-
-  ! RPAREN          [ reduce using rule 33 (log_value -> FLOAT_LITERAL .) ]
-  ! PLUS            [ reduce using rule 33 (log_value -> FLOAT_LITERAL .) ]
+    PLUS            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    MINUS           reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    TIMES           reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    DIVIDE          reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    MOD             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    EXPO            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    MAKE            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    IDENTIFIER      reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    IF              reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    LOG             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    WHILE           reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    FOR             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    $end            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    END             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    RPAREN          reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    GREATER_THAN    reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    GREATER_EQUAL   reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    EQ              reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    LESS_THAN       reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    LESS_EQUAL      reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    NEQ             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    AND             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    OR              reduce using rule 24 (expr -> INTEGER_LITERAL .)
 
 
 state 34
 
-    (34) log_value -> IDENTIFIER .
-    (20) expr -> IDENTIFIER .
+    (25) expr -> FLOAT_LITERAL .
 
-  ! reduce/reduce conflict for PLUS resolved using rule 20 (expr -> IDENTIFIER .)
-  ! reduce/reduce conflict for RPAREN resolved using rule 20 (expr -> IDENTIFIER .)
-    PLUS            reduce using rule 20 (expr -> IDENTIFIER .)
-    MINUS           reduce using rule 20 (expr -> IDENTIFIER .)
-    TIMES           reduce using rule 20 (expr -> IDENTIFIER .)
-    DIVIDE          reduce using rule 20 (expr -> IDENTIFIER .)
-    MOD             reduce using rule 20 (expr -> IDENTIFIER .)
-    EXPO            reduce using rule 20 (expr -> IDENTIFIER .)
-    RPAREN          reduce using rule 20 (expr -> IDENTIFIER .)
-
-  ! RPAREN          [ reduce using rule 34 (log_value -> IDENTIFIER .) ]
-  ! PLUS            [ reduce using rule 34 (log_value -> IDENTIFIER .) ]
+    PLUS            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    MINUS           reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    TIMES           reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    DIVIDE          reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    MOD             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    EXPO            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    MAKE            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    IDENTIFIER      reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    IF              reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    LOG             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    WHILE           reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    FOR             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    $end            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    END             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    RPAREN          reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    GREATER_THAN    reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    GREATER_EQUAL   reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    EQ              reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    LESS_THAN       reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    LESS_EQUAL      reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    NEQ             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    AND             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    OR              reduce using rule 25 (expr -> FLOAT_LITERAL .)
 
 
 state 35
 
-    (35) log_value -> BOOLEAN_LITERAL .
+    (13) compound_assignment -> IDENTIFIER PLUS_EQUAL expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    RPAREN          reduce using rule 35 (log_value -> BOOLEAN_LITERAL .)
-    PLUS            reduce using rule 35 (log_value -> BOOLEAN_LITERAL .)
+    MAKE            reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    IDENTIFIER      reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    IF              reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    LOG             reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    WHILE           reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    FOR             reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    $end            reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    END             reduce using rule 13 (compound_assignment -> IDENTIFIER PLUS_EQUAL expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
 
 state 36
 
-    (36) log_value -> expr .
-    (39) log_value -> expr . PLUS STRING_LITERAL
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (14) compound_assignment -> IDENTIFIER SUB_EQUAL expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-  ! shift/reduce conflict for PLUS resolved as shift
-    RPAREN          reduce using rule 36 (log_value -> expr .)
-    PLUS            shift and go to state 57
-    MINUS           shift and go to state 40
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
-
-  ! PLUS            [ reduce using rule 36 (log_value -> expr .) ]
+    MAKE            reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    IDENTIFIER      reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    IF              reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    LOG             reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    WHILE           reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    FOR             reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    $end            reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    END             reduce using rule 14 (compound_assignment -> IDENTIFIER SUB_EQUAL expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
 
 state 37
 
-    (45) for_statement -> FOR IDENTIFIER IN . for_range_value COMMA for_range_value COMMA for_range_value block
-    (46) for_range_value -> . IDENTIFIER
-    (47) for_range_value -> . INTEGER_LITERAL
-    (48) for_range_value -> . FLOAT_LITERAL
+    (15) compound_assignment -> IDENTIFIER MUL_EQUAL expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    IDENTIFIER      shift and go to state 58
-    INTEGER_LITERAL shift and go to state 60
-    FLOAT_LITERAL   shift and go to state 61
+    MAKE            reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    IDENTIFIER      reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    IF              reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    LOG             reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    WHILE           reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    FOR             reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    $end            reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    END             reduce using rule 15 (compound_assignment -> IDENTIFIER MUL_EQUAL expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-    for_range_value                shift and go to state 59
 
 state 38
 
-    (9) declaration -> MAKE IDENTIFIER EQUALS expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (16) compound_assignment -> IDENTIFIER DIV_EQUAL expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    MAKE            reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    IDENTIFIER      reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    IF              reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    LOG             reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    FOR             reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    $end            reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    END             reduce using rule 9 (declaration -> MAKE IDENTIFIER EQUALS expr .)
-    PLUS            shift and go to state 39
-    MINUS           shift and go to state 40
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
+    MAKE            reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    IDENTIFIER      reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    IF              reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    LOG             reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    WHILE           reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    FOR             reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    $end            reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    END             reduce using rule 16 (compound_assignment -> IDENTIFIER DIV_EQUAL expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
 
 state 39
 
-    (11) expr -> expr PLUS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (28) comp -> LPAREN . comp RPAREN
+    (23) expr -> LPAREN . expr RPAREN
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 62
+    comp                           shift and go to state 62
+    expr                           shift and go to state 63
 
 state 40
 
-    (12) expr -> expr MINUS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (50) if_statement -> IF LPAREN comp . RPAREN THEN block
+    (51) if_statement -> IF LPAREN comp . RPAREN THEN block ELSE block
+    (52) if_statement -> IF LPAREN comp . RPAREN THEN block ELSE if_statement
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          shift and go to state 64
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
+    AND             shift and go to state 71
+    OR              shift and go to state 72
 
-    expr                           shift and go to state 63
 
 state 41
 
-    (13) expr -> expr TIMES . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (35) comp -> NOT . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 64
+    comp                           shift and go to state 73
+    expr                           shift and go to state 42
 
 state 42
 
-    (14) expr -> expr DIVIDE . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (38) comp -> expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          reduce using rule 38 (comp -> expr .)
+    GREATER_THAN    reduce using rule 38 (comp -> expr .)
+    GREATER_EQUAL   reduce using rule 38 (comp -> expr .)
+    EQ              reduce using rule 38 (comp -> expr .)
+    LESS_THAN       reduce using rule 38 (comp -> expr .)
+    LESS_EQUAL      reduce using rule 38 (comp -> expr .)
+    NEQ             reduce using rule 38 (comp -> expr .)
+    AND             reduce using rule 38 (comp -> expr .)
+    OR              reduce using rule 38 (comp -> expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-    expr                           shift and go to state 65
 
 state 43
 
-    (15) expr -> expr MOD . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (39) comp -> BOOLEAN_LITERAL .
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    GREATER_THAN    reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    GREATER_EQUAL   reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    EQ              reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    LESS_THAN       reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    LESS_EQUAL      reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    NEQ             reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    AND             reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
+    OR              reduce using rule 39 (comp -> BOOLEAN_LITERAL .)
 
-    expr                           shift and go to state 66
 
 state 44
 
-    (16) expr -> expr EXPO . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (40) log_statement -> LOG LPAREN log_value . RPAREN
+    (48) log_value -> log_value . PLUS STRING_LITERAL
 
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          shift and go to state 74
+    PLUS            shift and go to state 75
 
-    expr                           shift and go to state 67
 
 state 45
 
-    (21) expr -> MINUS expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (41) log_value -> STRING_LITERAL .
+    (47) log_value -> STRING_LITERAL . PLUS log_value
 
-    PLUS            reduce using rule 21 (expr -> MINUS expr .)
-    MINUS           reduce using rule 21 (expr -> MINUS expr .)
-    TIMES           reduce using rule 21 (expr -> MINUS expr .)
-    DIVIDE          reduce using rule 21 (expr -> MINUS expr .)
-    MOD             reduce using rule 21 (expr -> MINUS expr .)
-    EXPO            reduce using rule 21 (expr -> MINUS expr .)
-    MAKE            reduce using rule 21 (expr -> MINUS expr .)
-    IDENTIFIER      reduce using rule 21 (expr -> MINUS expr .)
-    IF              reduce using rule 21 (expr -> MINUS expr .)
-    LOG             reduce using rule 21 (expr -> MINUS expr .)
-    FOR             reduce using rule 21 (expr -> MINUS expr .)
-    $end            reduce using rule 21 (expr -> MINUS expr .)
-    END             reduce using rule 21 (expr -> MINUS expr .)
-    RPAREN          reduce using rule 21 (expr -> MINUS expr .)
-    GREATER_THAN    reduce using rule 21 (expr -> MINUS expr .)
-    GREATER_EQUAL   reduce using rule 21 (expr -> MINUS expr .)
-    EQ              reduce using rule 21 (expr -> MINUS expr .)
-    LESS_THAN       reduce using rule 21 (expr -> MINUS expr .)
-    LESS_EQUAL      reduce using rule 21 (expr -> MINUS expr .)
-    NEQ             reduce using rule 21 (expr -> MINUS expr .)
+  ! shift/reduce conflict for PLUS resolved as shift
+    RPAREN          reduce using rule 41 (log_value -> STRING_LITERAL .)
+    PLUS            shift and go to state 76
 
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
-  ! TIMES           [ shift and go to state 41 ]
-  ! DIVIDE          [ shift and go to state 42 ]
-  ! MOD             [ shift and go to state 43 ]
-  ! EXPO            [ shift and go to state 44 ]
+  ! PLUS            [ reduce using rule 41 (log_value -> STRING_LITERAL .) ]
 
 
 state 46
 
-    (17) expr -> LPAREN expr . RPAREN
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (42) log_value -> INTEGER_LITERAL .
+    (24) expr -> INTEGER_LITERAL .
 
-    RPAREN          shift and go to state 68
-    PLUS            shift and go to state 39
-    MINUS           shift and go to state 40
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
+  ! reduce/reduce conflict for PLUS resolved using rule 24 (expr -> INTEGER_LITERAL .)
+  ! reduce/reduce conflict for RPAREN resolved using rule 24 (expr -> INTEGER_LITERAL .)
+    PLUS            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    MINUS           reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    TIMES           reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    DIVIDE          reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    MOD             reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    EXPO            reduce using rule 24 (expr -> INTEGER_LITERAL .)
+    RPAREN          reduce using rule 24 (expr -> INTEGER_LITERAL .)
+
+  ! RPAREN          [ reduce using rule 42 (log_value -> INTEGER_LITERAL .) ]
+  ! PLUS            [ reduce using rule 42 (log_value -> INTEGER_LITERAL .) ]
 
 
 state 47
 
-    (40) if_statement -> IF LPAREN comp RPAREN . THEN block
-    (41) if_statement -> IF LPAREN comp RPAREN . THEN block ELSE block
-    (42) if_statement -> IF LPAREN comp RPAREN . THEN block ELSE if_statement
+    (43) log_value -> FLOAT_LITERAL .
+    (25) expr -> FLOAT_LITERAL .
 
-    THEN            shift and go to state 69
+  ! reduce/reduce conflict for PLUS resolved using rule 25 (expr -> FLOAT_LITERAL .)
+  ! reduce/reduce conflict for RPAREN resolved using rule 25 (expr -> FLOAT_LITERAL .)
+    PLUS            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    MINUS           reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    TIMES           reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    DIVIDE          reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    MOD             reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    EXPO            reduce using rule 25 (expr -> FLOAT_LITERAL .)
+    RPAREN          reduce using rule 25 (expr -> FLOAT_LITERAL .)
+
+  ! RPAREN          [ reduce using rule 43 (log_value -> FLOAT_LITERAL .) ]
+  ! PLUS            [ reduce using rule 43 (log_value -> FLOAT_LITERAL .) ]
 
 
 state 48
 
-    (22) comp -> comp GREATER_THAN . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (44) log_value -> IDENTIFIER .
+    (26) expr -> IDENTIFIER .
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+  ! reduce/reduce conflict for PLUS resolved using rule 26 (expr -> IDENTIFIER .)
+  ! reduce/reduce conflict for RPAREN resolved using rule 26 (expr -> IDENTIFIER .)
+    PLUS            reduce using rule 26 (expr -> IDENTIFIER .)
+    MINUS           reduce using rule 26 (expr -> IDENTIFIER .)
+    TIMES           reduce using rule 26 (expr -> IDENTIFIER .)
+    DIVIDE          reduce using rule 26 (expr -> IDENTIFIER .)
+    MOD             reduce using rule 26 (expr -> IDENTIFIER .)
+    EXPO            reduce using rule 26 (expr -> IDENTIFIER .)
+    RPAREN          reduce using rule 26 (expr -> IDENTIFIER .)
 
-    comp                           shift and go to state 70
-    expr                           shift and go to state 28
+  ! RPAREN          [ reduce using rule 44 (log_value -> IDENTIFIER .) ]
+  ! PLUS            [ reduce using rule 44 (log_value -> IDENTIFIER .) ]
+
 
 state 49
 
-    (23) comp -> comp GREATER_EQUAL . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (45) log_value -> BOOLEAN_LITERAL .
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          reduce using rule 45 (log_value -> BOOLEAN_LITERAL .)
+    PLUS            reduce using rule 45 (log_value -> BOOLEAN_LITERAL .)
 
-    comp                           shift and go to state 71
-    expr                           shift and go to state 28
 
 state 50
 
-    (24) comp -> comp EQ . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (46) log_value -> expr .
+    (49) log_value -> expr . PLUS STRING_LITERAL
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+  ! shift/reduce conflict for PLUS resolved as shift
+    RPAREN          reduce using rule 46 (log_value -> expr .)
+    PLUS            shift and go to state 77
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-    comp                           shift and go to state 72
-    expr                           shift and go to state 28
+  ! PLUS            [ reduce using rule 46 (log_value -> expr .) ]
+
 
 state 51
 
-    (25) comp -> comp LESS_THAN . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (59) while_statement -> WHILE LPAREN comp . RPAREN block
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    RPAREN          shift and go to state 78
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
+    AND             shift and go to state 71
+    OR              shift and go to state 72
 
-    comp                           shift and go to state 73
-    expr                           shift and go to state 28
 
 state 52
 
-    (26) comp -> comp LESS_EQUAL . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (55) for_statement -> FOR IDENTIFIER IN . for_range_value COMMA for_range_value COMMA for_range_value block
+    (56) for_range_value -> . IDENTIFIER
+    (57) for_range_value -> . INTEGER_LITERAL
+    (58) for_range_value -> . FLOAT_LITERAL
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    IDENTIFIER      shift and go to state 79
+    INTEGER_LITERAL shift and go to state 81
+    FLOAT_LITERAL   shift and go to state 82
 
-    comp                           shift and go to state 74
-    expr                           shift and go to state 28
+    for_range_value                shift and go to state 80
 
 state 53
 
-    (27) comp -> comp NEQ . comp
-    (22) comp -> . comp GREATER_THAN comp
-    (23) comp -> . comp GREATER_EQUAL comp
-    (24) comp -> . comp EQ comp
-    (25) comp -> . comp LESS_THAN comp
-    (26) comp -> . comp LESS_EQUAL comp
-    (27) comp -> . comp NEQ comp
-    (28) comp -> . expr
-    (29) comp -> . BOOLEAN_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (11) declaration -> MAKE IDENTIFIER EQUALS expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    BOOLEAN_LITERAL shift and go to state 29
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    MAKE            reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    IDENTIFIER      reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    IF              reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    LOG             reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    WHILE           reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    FOR             reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    $end            reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    END             reduce using rule 11 (declaration -> MAKE IDENTIFIER EQUALS expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-    comp                           shift and go to state 75
-    expr                           shift and go to state 28
 
 state 54
 
-    (30) log_statement -> LOG LPAREN log_value RPAREN .
+    (17) expr -> expr PLUS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    MAKE            reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    IDENTIFIER      reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    IF              reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    LOG             reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    FOR             reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    $end            reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
-    END             reduce using rule 30 (log_statement -> LOG LPAREN log_value RPAREN .)
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 83
 
 state 55
 
-    (38) log_value -> log_value PLUS . STRING_LITERAL
+    (18) expr -> expr MINUS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    STRING_LITERAL  shift and go to state 76
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 84
 
 state 56
 
-    (37) log_value -> STRING_LITERAL PLUS . log_value
-    (31) log_value -> . STRING_LITERAL
-    (32) log_value -> . INTEGER_LITERAL
-    (33) log_value -> . FLOAT_LITERAL
-    (34) log_value -> . IDENTIFIER
-    (35) log_value -> . BOOLEAN_LITERAL
-    (36) log_value -> . expr
-    (37) log_value -> . STRING_LITERAL PLUS log_value
-    (38) log_value -> . log_value PLUS STRING_LITERAL
-    (39) log_value -> . expr PLUS STRING_LITERAL
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (19) expr -> expr TIMES . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    STRING_LITERAL  shift and go to state 31
-    INTEGER_LITERAL shift and go to state 32
-    FLOAT_LITERAL   shift and go to state 33
-    IDENTIFIER      shift and go to state 34
-    BOOLEAN_LITERAL shift and go to state 35
-    LPAREN          shift and go to state 24
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    log_value                      shift and go to state 77
-    expr                           shift and go to state 36
+    expr                           shift and go to state 85
 
 state 57
 
-    (39) log_value -> expr PLUS . STRING_LITERAL
-    (11) expr -> expr PLUS . expr
-    (11) expr -> . expr PLUS expr
-    (12) expr -> . expr MINUS expr
-    (13) expr -> . expr TIMES expr
-    (14) expr -> . expr DIVIDE expr
-    (15) expr -> . expr MOD expr
-    (16) expr -> . expr EXPO expr
-    (17) expr -> . LPAREN expr RPAREN
-    (18) expr -> . INTEGER_LITERAL
-    (19) expr -> . FLOAT_LITERAL
-    (20) expr -> . IDENTIFIER
-    (21) expr -> . MINUS expr
+    (20) expr -> expr DIVIDE . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    STRING_LITERAL  shift and go to state 78
-    LPAREN          shift and go to state 24
-    INTEGER_LITERAL shift and go to state 25
-    FLOAT_LITERAL   shift and go to state 26
-    IDENTIFIER      shift and go to state 21
-    MINUS           shift and go to state 23
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    expr                           shift and go to state 62
+    expr                           shift and go to state 86
 
 state 58
 
-    (46) for_range_value -> IDENTIFIER .
+    (21) expr -> expr MOD . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    COMMA           reduce using rule 46 (for_range_value -> IDENTIFIER .)
-    BEGIN           reduce using rule 46 (for_range_value -> IDENTIFIER .)
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 87
 
 state 59
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value . COMMA for_range_value COMMA for_range_value block
+    (22) expr -> expr EXPO . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    COMMA           shift and go to state 79
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    expr                           shift and go to state 88
 
 state 60
 
-    (47) for_range_value -> INTEGER_LITERAL .
+    (27) expr -> MINUS expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    COMMA           reduce using rule 47 (for_range_value -> INTEGER_LITERAL .)
-    BEGIN           reduce using rule 47 (for_range_value -> INTEGER_LITERAL .)
+    PLUS            reduce using rule 27 (expr -> MINUS expr .)
+    MINUS           reduce using rule 27 (expr -> MINUS expr .)
+    TIMES           reduce using rule 27 (expr -> MINUS expr .)
+    DIVIDE          reduce using rule 27 (expr -> MINUS expr .)
+    MOD             reduce using rule 27 (expr -> MINUS expr .)
+    EXPO            reduce using rule 27 (expr -> MINUS expr .)
+    MAKE            reduce using rule 27 (expr -> MINUS expr .)
+    IDENTIFIER      reduce using rule 27 (expr -> MINUS expr .)
+    IF              reduce using rule 27 (expr -> MINUS expr .)
+    LOG             reduce using rule 27 (expr -> MINUS expr .)
+    WHILE           reduce using rule 27 (expr -> MINUS expr .)
+    FOR             reduce using rule 27 (expr -> MINUS expr .)
+    $end            reduce using rule 27 (expr -> MINUS expr .)
+    END             reduce using rule 27 (expr -> MINUS expr .)
+    RPAREN          reduce using rule 27 (expr -> MINUS expr .)
+    GREATER_THAN    reduce using rule 27 (expr -> MINUS expr .)
+    GREATER_EQUAL   reduce using rule 27 (expr -> MINUS expr .)
+    EQ              reduce using rule 27 (expr -> MINUS expr .)
+    LESS_THAN       reduce using rule 27 (expr -> MINUS expr .)
+    LESS_EQUAL      reduce using rule 27 (expr -> MINUS expr .)
+    NEQ             reduce using rule 27 (expr -> MINUS expr .)
+    AND             reduce using rule 27 (expr -> MINUS expr .)
+    OR              reduce using rule 27 (expr -> MINUS expr .)
+
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+  ! TIMES           [ shift and go to state 56 ]
+  ! DIVIDE          [ shift and go to state 57 ]
+  ! MOD             [ shift and go to state 58 ]
+  ! EXPO            [ shift and go to state 59 ]
 
 
 state 61
 
-    (48) for_range_value -> FLOAT_LITERAL .
+    (23) expr -> LPAREN expr . RPAREN
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    COMMA           reduce using rule 48 (for_range_value -> FLOAT_LITERAL .)
-    BEGIN           reduce using rule 48 (for_range_value -> FLOAT_LITERAL .)
+    RPAREN          shift and go to state 89
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
 
 state 62
 
-    (11) expr -> expr PLUS expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (28) comp -> LPAREN comp . RPAREN
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
 
-    PLUS            reduce using rule 11 (expr -> expr PLUS expr .)
-    MINUS           reduce using rule 11 (expr -> expr PLUS expr .)
-    MAKE            reduce using rule 11 (expr -> expr PLUS expr .)
-    IDENTIFIER      reduce using rule 11 (expr -> expr PLUS expr .)
-    IF              reduce using rule 11 (expr -> expr PLUS expr .)
-    LOG             reduce using rule 11 (expr -> expr PLUS expr .)
-    FOR             reduce using rule 11 (expr -> expr PLUS expr .)
-    $end            reduce using rule 11 (expr -> expr PLUS expr .)
-    END             reduce using rule 11 (expr -> expr PLUS expr .)
-    RPAREN          reduce using rule 11 (expr -> expr PLUS expr .)
-    GREATER_THAN    reduce using rule 11 (expr -> expr PLUS expr .)
-    GREATER_EQUAL   reduce using rule 11 (expr -> expr PLUS expr .)
-    EQ              reduce using rule 11 (expr -> expr PLUS expr .)
-    LESS_THAN       reduce using rule 11 (expr -> expr PLUS expr .)
-    LESS_EQUAL      reduce using rule 11 (expr -> expr PLUS expr .)
-    NEQ             reduce using rule 11 (expr -> expr PLUS expr .)
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
-
-  ! TIMES           [ reduce using rule 11 (expr -> expr PLUS expr .) ]
-  ! DIVIDE          [ reduce using rule 11 (expr -> expr PLUS expr .) ]
-  ! MOD             [ reduce using rule 11 (expr -> expr PLUS expr .) ]
-  ! EXPO            [ reduce using rule 11 (expr -> expr PLUS expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
+    RPAREN          shift and go to state 90
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
+    AND             shift and go to state 71
+    OR              shift and go to state 72
 
 
 state 63
 
-    (12) expr -> expr MINUS expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (23) expr -> LPAREN expr . RPAREN
+    (38) comp -> expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    PLUS            reduce using rule 12 (expr -> expr MINUS expr .)
-    MINUS           reduce using rule 12 (expr -> expr MINUS expr .)
-    MAKE            reduce using rule 12 (expr -> expr MINUS expr .)
-    IDENTIFIER      reduce using rule 12 (expr -> expr MINUS expr .)
-    IF              reduce using rule 12 (expr -> expr MINUS expr .)
-    LOG             reduce using rule 12 (expr -> expr MINUS expr .)
-    FOR             reduce using rule 12 (expr -> expr MINUS expr .)
-    $end            reduce using rule 12 (expr -> expr MINUS expr .)
-    END             reduce using rule 12 (expr -> expr MINUS expr .)
-    RPAREN          reduce using rule 12 (expr -> expr MINUS expr .)
-    GREATER_THAN    reduce using rule 12 (expr -> expr MINUS expr .)
-    GREATER_EQUAL   reduce using rule 12 (expr -> expr MINUS expr .)
-    EQ              reduce using rule 12 (expr -> expr MINUS expr .)
-    LESS_THAN       reduce using rule 12 (expr -> expr MINUS expr .)
-    LESS_EQUAL      reduce using rule 12 (expr -> expr MINUS expr .)
-    NEQ             reduce using rule 12 (expr -> expr MINUS expr .)
-    TIMES           shift and go to state 41
-    DIVIDE          shift and go to state 42
-    MOD             shift and go to state 43
-    EXPO            shift and go to state 44
+  ! shift/reduce conflict for RPAREN resolved as shift
+    RPAREN          shift and go to state 89
+    GREATER_THAN    reduce using rule 38 (comp -> expr .)
+    GREATER_EQUAL   reduce using rule 38 (comp -> expr .)
+    EQ              reduce using rule 38 (comp -> expr .)
+    LESS_THAN       reduce using rule 38 (comp -> expr .)
+    LESS_EQUAL      reduce using rule 38 (comp -> expr .)
+    NEQ             reduce using rule 38 (comp -> expr .)
+    AND             reduce using rule 38 (comp -> expr .)
+    OR              reduce using rule 38 (comp -> expr .)
+    PLUS            shift and go to state 54
+    MINUS           shift and go to state 55
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-  ! TIMES           [ reduce using rule 12 (expr -> expr MINUS expr .) ]
-  ! DIVIDE          [ reduce using rule 12 (expr -> expr MINUS expr .) ]
-  ! MOD             [ reduce using rule 12 (expr -> expr MINUS expr .) ]
-  ! EXPO            [ reduce using rule 12 (expr -> expr MINUS expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
+  ! RPAREN          [ reduce using rule 38 (comp -> expr .) ]
 
 
 state 64
 
-    (13) expr -> expr TIMES expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (50) if_statement -> IF LPAREN comp RPAREN . THEN block
+    (51) if_statement -> IF LPAREN comp RPAREN . THEN block ELSE block
+    (52) if_statement -> IF LPAREN comp RPAREN . THEN block ELSE if_statement
 
-    PLUS            reduce using rule 13 (expr -> expr TIMES expr .)
-    MINUS           reduce using rule 13 (expr -> expr TIMES expr .)
-    TIMES           reduce using rule 13 (expr -> expr TIMES expr .)
-    DIVIDE          reduce using rule 13 (expr -> expr TIMES expr .)
-    MOD             reduce using rule 13 (expr -> expr TIMES expr .)
-    MAKE            reduce using rule 13 (expr -> expr TIMES expr .)
-    IDENTIFIER      reduce using rule 13 (expr -> expr TIMES expr .)
-    IF              reduce using rule 13 (expr -> expr TIMES expr .)
-    LOG             reduce using rule 13 (expr -> expr TIMES expr .)
-    FOR             reduce using rule 13 (expr -> expr TIMES expr .)
-    $end            reduce using rule 13 (expr -> expr TIMES expr .)
-    END             reduce using rule 13 (expr -> expr TIMES expr .)
-    RPAREN          reduce using rule 13 (expr -> expr TIMES expr .)
-    GREATER_THAN    reduce using rule 13 (expr -> expr TIMES expr .)
-    GREATER_EQUAL   reduce using rule 13 (expr -> expr TIMES expr .)
-    EQ              reduce using rule 13 (expr -> expr TIMES expr .)
-    LESS_THAN       reduce using rule 13 (expr -> expr TIMES expr .)
-    LESS_EQUAL      reduce using rule 13 (expr -> expr TIMES expr .)
-    NEQ             reduce using rule 13 (expr -> expr TIMES expr .)
-    EXPO            shift and go to state 44
-
-  ! EXPO            [ reduce using rule 13 (expr -> expr TIMES expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
-  ! TIMES           [ shift and go to state 41 ]
-  ! DIVIDE          [ shift and go to state 42 ]
-  ! MOD             [ shift and go to state 43 ]
+    THEN            shift and go to state 91
 
 
 state 65
 
-    (14) expr -> expr DIVIDE expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (29) comp -> comp GREATER_THAN . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 14 (expr -> expr DIVIDE expr .)
-    MINUS           reduce using rule 14 (expr -> expr DIVIDE expr .)
-    TIMES           reduce using rule 14 (expr -> expr DIVIDE expr .)
-    DIVIDE          reduce using rule 14 (expr -> expr DIVIDE expr .)
-    MOD             reduce using rule 14 (expr -> expr DIVIDE expr .)
-    MAKE            reduce using rule 14 (expr -> expr DIVIDE expr .)
-    IDENTIFIER      reduce using rule 14 (expr -> expr DIVIDE expr .)
-    IF              reduce using rule 14 (expr -> expr DIVIDE expr .)
-    LOG             reduce using rule 14 (expr -> expr DIVIDE expr .)
-    FOR             reduce using rule 14 (expr -> expr DIVIDE expr .)
-    $end            reduce using rule 14 (expr -> expr DIVIDE expr .)
-    END             reduce using rule 14 (expr -> expr DIVIDE expr .)
-    RPAREN          reduce using rule 14 (expr -> expr DIVIDE expr .)
-    GREATER_THAN    reduce using rule 14 (expr -> expr DIVIDE expr .)
-    GREATER_EQUAL   reduce using rule 14 (expr -> expr DIVIDE expr .)
-    EQ              reduce using rule 14 (expr -> expr DIVIDE expr .)
-    LESS_THAN       reduce using rule 14 (expr -> expr DIVIDE expr .)
-    LESS_EQUAL      reduce using rule 14 (expr -> expr DIVIDE expr .)
-    NEQ             reduce using rule 14 (expr -> expr DIVIDE expr .)
-    EXPO            shift and go to state 44
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! EXPO            [ reduce using rule 14 (expr -> expr DIVIDE expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
-  ! TIMES           [ shift and go to state 41 ]
-  ! DIVIDE          [ shift and go to state 42 ]
-  ! MOD             [ shift and go to state 43 ]
-
+    comp                           shift and go to state 92
+    expr                           shift and go to state 42
 
 state 66
 
-    (15) expr -> expr MOD expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (30) comp -> comp GREATER_EQUAL . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 15 (expr -> expr MOD expr .)
-    MINUS           reduce using rule 15 (expr -> expr MOD expr .)
-    TIMES           reduce using rule 15 (expr -> expr MOD expr .)
-    DIVIDE          reduce using rule 15 (expr -> expr MOD expr .)
-    MOD             reduce using rule 15 (expr -> expr MOD expr .)
-    MAKE            reduce using rule 15 (expr -> expr MOD expr .)
-    IDENTIFIER      reduce using rule 15 (expr -> expr MOD expr .)
-    IF              reduce using rule 15 (expr -> expr MOD expr .)
-    LOG             reduce using rule 15 (expr -> expr MOD expr .)
-    FOR             reduce using rule 15 (expr -> expr MOD expr .)
-    $end            reduce using rule 15 (expr -> expr MOD expr .)
-    END             reduce using rule 15 (expr -> expr MOD expr .)
-    RPAREN          reduce using rule 15 (expr -> expr MOD expr .)
-    GREATER_THAN    reduce using rule 15 (expr -> expr MOD expr .)
-    GREATER_EQUAL   reduce using rule 15 (expr -> expr MOD expr .)
-    EQ              reduce using rule 15 (expr -> expr MOD expr .)
-    LESS_THAN       reduce using rule 15 (expr -> expr MOD expr .)
-    LESS_EQUAL      reduce using rule 15 (expr -> expr MOD expr .)
-    NEQ             reduce using rule 15 (expr -> expr MOD expr .)
-    EXPO            shift and go to state 44
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! EXPO            [ reduce using rule 15 (expr -> expr MOD expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
-  ! TIMES           [ shift and go to state 41 ]
-  ! DIVIDE          [ shift and go to state 42 ]
-  ! MOD             [ shift and go to state 43 ]
-
+    comp                           shift and go to state 93
+    expr                           shift and go to state 42
 
 state 67
 
-    (16) expr -> expr EXPO expr .
-    (11) expr -> expr . PLUS expr
-    (12) expr -> expr . MINUS expr
-    (13) expr -> expr . TIMES expr
-    (14) expr -> expr . DIVIDE expr
-    (15) expr -> expr . MOD expr
-    (16) expr -> expr . EXPO expr
+    (31) comp -> comp EQ . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 16 (expr -> expr EXPO expr .)
-    MINUS           reduce using rule 16 (expr -> expr EXPO expr .)
-    TIMES           reduce using rule 16 (expr -> expr EXPO expr .)
-    DIVIDE          reduce using rule 16 (expr -> expr EXPO expr .)
-    MOD             reduce using rule 16 (expr -> expr EXPO expr .)
-    MAKE            reduce using rule 16 (expr -> expr EXPO expr .)
-    IDENTIFIER      reduce using rule 16 (expr -> expr EXPO expr .)
-    IF              reduce using rule 16 (expr -> expr EXPO expr .)
-    LOG             reduce using rule 16 (expr -> expr EXPO expr .)
-    FOR             reduce using rule 16 (expr -> expr EXPO expr .)
-    $end            reduce using rule 16 (expr -> expr EXPO expr .)
-    END             reduce using rule 16 (expr -> expr EXPO expr .)
-    RPAREN          reduce using rule 16 (expr -> expr EXPO expr .)
-    GREATER_THAN    reduce using rule 16 (expr -> expr EXPO expr .)
-    GREATER_EQUAL   reduce using rule 16 (expr -> expr EXPO expr .)
-    EQ              reduce using rule 16 (expr -> expr EXPO expr .)
-    LESS_THAN       reduce using rule 16 (expr -> expr EXPO expr .)
-    LESS_EQUAL      reduce using rule 16 (expr -> expr EXPO expr .)
-    NEQ             reduce using rule 16 (expr -> expr EXPO expr .)
-    EXPO            shift and go to state 44
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! EXPO            [ reduce using rule 16 (expr -> expr EXPO expr .) ]
-  ! PLUS            [ shift and go to state 39 ]
-  ! MINUS           [ shift and go to state 40 ]
-  ! TIMES           [ shift and go to state 41 ]
-  ! DIVIDE          [ shift and go to state 42 ]
-  ! MOD             [ shift and go to state 43 ]
-
+    comp                           shift and go to state 94
+    expr                           shift and go to state 42
 
 state 68
 
-    (17) expr -> LPAREN expr RPAREN .
+    (32) comp -> comp LESS_THAN . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    PLUS            reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    MINUS           reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    TIMES           reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    DIVIDE          reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    MOD             reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    EXPO            reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    MAKE            reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    IDENTIFIER      reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    IF              reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    LOG             reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    FOR             reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    $end            reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    END             reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    RPAREN          reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    GREATER_THAN    reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    GREATER_EQUAL   reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    EQ              reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    LESS_THAN       reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    LESS_EQUAL      reduce using rule 17 (expr -> LPAREN expr RPAREN .)
-    NEQ             reduce using rule 17 (expr -> LPAREN expr RPAREN .)
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
+    comp                           shift and go to state 95
+    expr                           shift and go to state 42
 
 state 69
 
-    (40) if_statement -> IF LPAREN comp RPAREN THEN . block
-    (41) if_statement -> IF LPAREN comp RPAREN THEN . block ELSE block
-    (42) if_statement -> IF LPAREN comp RPAREN THEN . block ELSE if_statement
-    (43) block -> . BEGIN statement_list END
-    (44) block -> . BEGIN END
+    (33) comp -> comp LESS_EQUAL . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    BEGIN           shift and go to state 81
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-    block                          shift and go to state 80
+    comp                           shift and go to state 96
+    expr                           shift and go to state 42
 
 state 70
 
-    (22) comp -> comp GREATER_THAN comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (34) comp -> comp NEQ . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    GREATER_THAN    reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    GREATER_EQUAL   reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    EQ              reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    LESS_THAN       reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    LESS_EQUAL      reduce using rule 22 (comp -> comp GREATER_THAN comp .)
-    NEQ             reduce using rule 22 (comp -> comp GREATER_THAN comp .)
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! GREATER_THAN    [ shift and go to state 48 ]
-  ! GREATER_EQUAL   [ shift and go to state 49 ]
-  ! EQ              [ shift and go to state 50 ]
-  ! LESS_THAN       [ shift and go to state 51 ]
-  ! LESS_EQUAL      [ shift and go to state 52 ]
-  ! NEQ             [ shift and go to state 53 ]
-
+    comp                           shift and go to state 97
+    expr                           shift and go to state 42
 
 state 71
 
-    (23) comp -> comp GREATER_EQUAL comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (36) comp -> comp AND . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    GREATER_THAN    reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    GREATER_EQUAL   reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    EQ              reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    LESS_THAN       reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    LESS_EQUAL      reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
-    NEQ             reduce using rule 23 (comp -> comp GREATER_EQUAL comp .)
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! GREATER_THAN    [ shift and go to state 48 ]
-  ! GREATER_EQUAL   [ shift and go to state 49 ]
-  ! EQ              [ shift and go to state 50 ]
-  ! LESS_THAN       [ shift and go to state 51 ]
-  ! LESS_EQUAL      [ shift and go to state 52 ]
-  ! NEQ             [ shift and go to state 53 ]
-
+    comp                           shift and go to state 98
+    expr                           shift and go to state 42
 
 state 72
 
-    (24) comp -> comp EQ comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (37) comp -> comp OR . comp
+    (28) comp -> . LPAREN comp RPAREN
+    (29) comp -> . comp GREATER_THAN comp
+    (30) comp -> . comp GREATER_EQUAL comp
+    (31) comp -> . comp EQ comp
+    (32) comp -> . comp LESS_THAN comp
+    (33) comp -> . comp LESS_EQUAL comp
+    (34) comp -> . comp NEQ comp
+    (35) comp -> . NOT comp
+    (36) comp -> . comp AND comp
+    (37) comp -> . comp OR comp
+    (38) comp -> . expr
+    (39) comp -> . BOOLEAN_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 24 (comp -> comp EQ comp .)
-    EQ              reduce using rule 24 (comp -> comp EQ comp .)
-    NEQ             reduce using rule 24 (comp -> comp EQ comp .)
-    GREATER_THAN    shift and go to state 48
-    GREATER_EQUAL   shift and go to state 49
-    LESS_THAN       shift and go to state 51
-    LESS_EQUAL      shift and go to state 52
+    LPAREN          shift and go to state 39
+    NOT             shift and go to state 41
+    BOOLEAN_LITERAL shift and go to state 43
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! GREATER_THAN    [ reduce using rule 24 (comp -> comp EQ comp .) ]
-  ! GREATER_EQUAL   [ reduce using rule 24 (comp -> comp EQ comp .) ]
-  ! LESS_THAN       [ reduce using rule 24 (comp -> comp EQ comp .) ]
-  ! LESS_EQUAL      [ reduce using rule 24 (comp -> comp EQ comp .) ]
-  ! EQ              [ shift and go to state 50 ]
-  ! NEQ             [ shift and go to state 53 ]
-
+    comp                           shift and go to state 99
+    expr                           shift and go to state 42
 
 state 73
 
-    (25) comp -> comp LESS_THAN comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (35) comp -> NOT comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
 
-    RPAREN          reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    GREATER_THAN    reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    GREATER_EQUAL   reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    EQ              reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    LESS_THAN       reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    LESS_EQUAL      reduce using rule 25 (comp -> comp LESS_THAN comp .)
-    NEQ             reduce using rule 25 (comp -> comp LESS_THAN comp .)
+    RPAREN          reduce using rule 35 (comp -> NOT comp .)
+    AND             reduce using rule 35 (comp -> NOT comp .)
+    OR              reduce using rule 35 (comp -> NOT comp .)
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
 
-  ! GREATER_THAN    [ shift and go to state 48 ]
-  ! GREATER_EQUAL   [ shift and go to state 49 ]
-  ! EQ              [ shift and go to state 50 ]
-  ! LESS_THAN       [ shift and go to state 51 ]
-  ! LESS_EQUAL      [ shift and go to state 52 ]
-  ! NEQ             [ shift and go to state 53 ]
+  ! GREATER_THAN    [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! GREATER_EQUAL   [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! EQ              [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! LESS_THAN       [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! LESS_EQUAL      [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! NEQ             [ reduce using rule 35 (comp -> NOT comp .) ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
 
 
 state 74
 
-    (26) comp -> comp LESS_EQUAL comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (40) log_statement -> LOG LPAREN log_value RPAREN .
 
-    RPAREN          reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    GREATER_THAN    reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    GREATER_EQUAL   reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    EQ              reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    LESS_THAN       reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    LESS_EQUAL      reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-    NEQ             reduce using rule 26 (comp -> comp LESS_EQUAL comp .)
-
-  ! GREATER_THAN    [ shift and go to state 48 ]
-  ! GREATER_EQUAL   [ shift and go to state 49 ]
-  ! EQ              [ shift and go to state 50 ]
-  ! LESS_THAN       [ shift and go to state 51 ]
-  ! LESS_EQUAL      [ shift and go to state 52 ]
-  ! NEQ             [ shift and go to state 53 ]
+    MAKE            reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    IDENTIFIER      reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    IF              reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    LOG             reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    WHILE           reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    FOR             reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    $end            reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
+    END             reduce using rule 40 (log_statement -> LOG LPAREN log_value RPAREN .)
 
 
 state 75
 
-    (27) comp -> comp NEQ comp .
-    (22) comp -> comp . GREATER_THAN comp
-    (23) comp -> comp . GREATER_EQUAL comp
-    (24) comp -> comp . EQ comp
-    (25) comp -> comp . LESS_THAN comp
-    (26) comp -> comp . LESS_EQUAL comp
-    (27) comp -> comp . NEQ comp
+    (48) log_value -> log_value PLUS . STRING_LITERAL
 
-    RPAREN          reduce using rule 27 (comp -> comp NEQ comp .)
-    EQ              reduce using rule 27 (comp -> comp NEQ comp .)
-    NEQ             reduce using rule 27 (comp -> comp NEQ comp .)
-    GREATER_THAN    shift and go to state 48
-    GREATER_EQUAL   shift and go to state 49
-    LESS_THAN       shift and go to state 51
-    LESS_EQUAL      shift and go to state 52
-
-  ! GREATER_THAN    [ reduce using rule 27 (comp -> comp NEQ comp .) ]
-  ! GREATER_EQUAL   [ reduce using rule 27 (comp -> comp NEQ comp .) ]
-  ! LESS_THAN       [ reduce using rule 27 (comp -> comp NEQ comp .) ]
-  ! LESS_EQUAL      [ reduce using rule 27 (comp -> comp NEQ comp .) ]
-  ! EQ              [ shift and go to state 50 ]
-  ! NEQ             [ shift and go to state 53 ]
+    STRING_LITERAL  shift and go to state 100
 
 
 state 76
 
-    (38) log_value -> log_value PLUS STRING_LITERAL .
+    (47) log_value -> STRING_LITERAL PLUS . log_value
+    (41) log_value -> . STRING_LITERAL
+    (42) log_value -> . INTEGER_LITERAL
+    (43) log_value -> . FLOAT_LITERAL
+    (44) log_value -> . IDENTIFIER
+    (45) log_value -> . BOOLEAN_LITERAL
+    (46) log_value -> . expr
+    (47) log_value -> . STRING_LITERAL PLUS log_value
+    (48) log_value -> . log_value PLUS STRING_LITERAL
+    (49) log_value -> . expr PLUS STRING_LITERAL
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 38 (log_value -> log_value PLUS STRING_LITERAL .)
-    PLUS            reduce using rule 38 (log_value -> log_value PLUS STRING_LITERAL .)
+    STRING_LITERAL  shift and go to state 45
+    INTEGER_LITERAL shift and go to state 46
+    FLOAT_LITERAL   shift and go to state 47
+    IDENTIFIER      shift and go to state 48
+    BOOLEAN_LITERAL shift and go to state 49
+    LPAREN          shift and go to state 32
+    MINUS           shift and go to state 31
 
+    log_value                      shift and go to state 101
+    expr                           shift and go to state 50
 
 state 77
 
-    (37) log_value -> STRING_LITERAL PLUS log_value .
-    (38) log_value -> log_value . PLUS STRING_LITERAL
+    (49) log_value -> expr PLUS . STRING_LITERAL
+    (17) expr -> expr PLUS . expr
+    (17) expr -> . expr PLUS expr
+    (18) expr -> . expr MINUS expr
+    (19) expr -> . expr TIMES expr
+    (20) expr -> . expr DIVIDE expr
+    (21) expr -> . expr MOD expr
+    (22) expr -> . expr EXPO expr
+    (23) expr -> . LPAREN expr RPAREN
+    (24) expr -> . INTEGER_LITERAL
+    (25) expr -> . FLOAT_LITERAL
+    (26) expr -> . IDENTIFIER
+    (27) expr -> . MINUS expr
 
-    RPAREN          reduce using rule 37 (log_value -> STRING_LITERAL PLUS log_value .)
-    PLUS            reduce using rule 37 (log_value -> STRING_LITERAL PLUS log_value .)
+    STRING_LITERAL  shift and go to state 102
+    LPAREN          shift and go to state 32
+    INTEGER_LITERAL shift and go to state 33
+    FLOAT_LITERAL   shift and go to state 34
+    IDENTIFIER      shift and go to state 29
+    MINUS           shift and go to state 31
 
-  ! PLUS            [ shift and go to state 55 ]
-
+    expr                           shift and go to state 83
 
 state 78
 
-    (39) log_value -> expr PLUS STRING_LITERAL .
+    (59) while_statement -> WHILE LPAREN comp RPAREN . block
+    (53) block -> . BEGIN statement_list END
+    (54) block -> . BEGIN END
 
-    RPAREN          reduce using rule 39 (log_value -> expr PLUS STRING_LITERAL .)
-    PLUS            reduce using rule 39 (log_value -> expr PLUS STRING_LITERAL .)
+    BEGIN           shift and go to state 104
 
+    block                          shift and go to state 103
 
 state 79
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value COMMA . for_range_value COMMA for_range_value block
-    (46) for_range_value -> . IDENTIFIER
-    (47) for_range_value -> . INTEGER_LITERAL
-    (48) for_range_value -> . FLOAT_LITERAL
+    (56) for_range_value -> IDENTIFIER .
 
-    IDENTIFIER      shift and go to state 58
-    INTEGER_LITERAL shift and go to state 60
-    FLOAT_LITERAL   shift and go to state 61
+    COMMA           reduce using rule 56 (for_range_value -> IDENTIFIER .)
+    BEGIN           reduce using rule 56 (for_range_value -> IDENTIFIER .)
 
-    for_range_value                shift and go to state 82
 
 state 80
 
-    (40) if_statement -> IF LPAREN comp RPAREN THEN block .
-    (41) if_statement -> IF LPAREN comp RPAREN THEN block . ELSE block
-    (42) if_statement -> IF LPAREN comp RPAREN THEN block . ELSE if_statement
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value . COMMA for_range_value COMMA for_range_value block
 
-    MAKE            reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    IDENTIFIER      reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    IF              reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    LOG             reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    FOR             reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    $end            reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    END             reduce using rule 40 (if_statement -> IF LPAREN comp RPAREN THEN block .)
-    ELSE            shift and go to state 83
+    COMMA           shift and go to state 105
 
 
 state 81
 
-    (43) block -> BEGIN . statement_list END
-    (44) block -> BEGIN . END
-    (2) statement_list -> . statement
-    (3) statement_list -> . statement statement_list
-    (4) statement -> . declaration
-    (5) statement -> . assignment
-    (6) statement -> . if_statement
-    (7) statement -> . log_statement
-    (8) statement -> . for_statement
-    (9) declaration -> . MAKE IDENTIFIER EQUALS expr
-    (10) assignment -> . IDENTIFIER EQUALS expr
-    (40) if_statement -> . IF LPAREN comp RPAREN THEN block
-    (41) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
-    (42) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
-    (30) log_statement -> . LOG LPAREN log_value RPAREN
-    (45) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+    (57) for_range_value -> INTEGER_LITERAL .
 
-    END             shift and go to state 85
-    MAKE            shift and go to state 9
-    IDENTIFIER      shift and go to state 10
-    IF              shift and go to state 11
-    LOG             shift and go to state 12
-    FOR             shift and go to state 13
+    COMMA           reduce using rule 57 (for_range_value -> INTEGER_LITERAL .)
+    BEGIN           reduce using rule 57 (for_range_value -> INTEGER_LITERAL .)
 
-    statement_list                 shift and go to state 84
-    statement                      shift and go to state 3
-    declaration                    shift and go to state 4
-    assignment                     shift and go to state 5
-    if_statement                   shift and go to state 6
-    log_statement                  shift and go to state 7
-    for_statement                  shift and go to state 8
 
 state 82
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value . COMMA for_range_value block
+    (58) for_range_value -> FLOAT_LITERAL .
 
-    COMMA           shift and go to state 86
+    COMMA           reduce using rule 58 (for_range_value -> FLOAT_LITERAL .)
+    BEGIN           reduce using rule 58 (for_range_value -> FLOAT_LITERAL .)
 
 
 state 83
 
-    (41) if_statement -> IF LPAREN comp RPAREN THEN block ELSE . block
-    (42) if_statement -> IF LPAREN comp RPAREN THEN block ELSE . if_statement
-    (43) block -> . BEGIN statement_list END
-    (44) block -> . BEGIN END
-    (40) if_statement -> . IF LPAREN comp RPAREN THEN block
-    (41) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
-    (42) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
+    (17) expr -> expr PLUS expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    BEGIN           shift and go to state 81
-    IF              shift and go to state 11
+    PLUS            reduce using rule 17 (expr -> expr PLUS expr .)
+    MINUS           reduce using rule 17 (expr -> expr PLUS expr .)
+    MAKE            reduce using rule 17 (expr -> expr PLUS expr .)
+    IDENTIFIER      reduce using rule 17 (expr -> expr PLUS expr .)
+    IF              reduce using rule 17 (expr -> expr PLUS expr .)
+    LOG             reduce using rule 17 (expr -> expr PLUS expr .)
+    WHILE           reduce using rule 17 (expr -> expr PLUS expr .)
+    FOR             reduce using rule 17 (expr -> expr PLUS expr .)
+    $end            reduce using rule 17 (expr -> expr PLUS expr .)
+    END             reduce using rule 17 (expr -> expr PLUS expr .)
+    RPAREN          reduce using rule 17 (expr -> expr PLUS expr .)
+    GREATER_THAN    reduce using rule 17 (expr -> expr PLUS expr .)
+    GREATER_EQUAL   reduce using rule 17 (expr -> expr PLUS expr .)
+    EQ              reduce using rule 17 (expr -> expr PLUS expr .)
+    LESS_THAN       reduce using rule 17 (expr -> expr PLUS expr .)
+    LESS_EQUAL      reduce using rule 17 (expr -> expr PLUS expr .)
+    NEQ             reduce using rule 17 (expr -> expr PLUS expr .)
+    AND             reduce using rule 17 (expr -> expr PLUS expr .)
+    OR              reduce using rule 17 (expr -> expr PLUS expr .)
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
 
-    block                          shift and go to state 87
-    if_statement                   shift and go to state 88
+  ! TIMES           [ reduce using rule 17 (expr -> expr PLUS expr .) ]
+  ! DIVIDE          [ reduce using rule 17 (expr -> expr PLUS expr .) ]
+  ! MOD             [ reduce using rule 17 (expr -> expr PLUS expr .) ]
+  ! EXPO            [ reduce using rule 17 (expr -> expr PLUS expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+
 
 state 84
 
-    (43) block -> BEGIN statement_list . END
+    (18) expr -> expr MINUS expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    END             shift and go to state 89
+    PLUS            reduce using rule 18 (expr -> expr MINUS expr .)
+    MINUS           reduce using rule 18 (expr -> expr MINUS expr .)
+    MAKE            reduce using rule 18 (expr -> expr MINUS expr .)
+    IDENTIFIER      reduce using rule 18 (expr -> expr MINUS expr .)
+    IF              reduce using rule 18 (expr -> expr MINUS expr .)
+    LOG             reduce using rule 18 (expr -> expr MINUS expr .)
+    WHILE           reduce using rule 18 (expr -> expr MINUS expr .)
+    FOR             reduce using rule 18 (expr -> expr MINUS expr .)
+    $end            reduce using rule 18 (expr -> expr MINUS expr .)
+    END             reduce using rule 18 (expr -> expr MINUS expr .)
+    RPAREN          reduce using rule 18 (expr -> expr MINUS expr .)
+    GREATER_THAN    reduce using rule 18 (expr -> expr MINUS expr .)
+    GREATER_EQUAL   reduce using rule 18 (expr -> expr MINUS expr .)
+    EQ              reduce using rule 18 (expr -> expr MINUS expr .)
+    LESS_THAN       reduce using rule 18 (expr -> expr MINUS expr .)
+    LESS_EQUAL      reduce using rule 18 (expr -> expr MINUS expr .)
+    NEQ             reduce using rule 18 (expr -> expr MINUS expr .)
+    AND             reduce using rule 18 (expr -> expr MINUS expr .)
+    OR              reduce using rule 18 (expr -> expr MINUS expr .)
+    TIMES           shift and go to state 56
+    DIVIDE          shift and go to state 57
+    MOD             shift and go to state 58
+    EXPO            shift and go to state 59
+
+  ! TIMES           [ reduce using rule 18 (expr -> expr MINUS expr .) ]
+  ! DIVIDE          [ reduce using rule 18 (expr -> expr MINUS expr .) ]
+  ! MOD             [ reduce using rule 18 (expr -> expr MINUS expr .) ]
+  ! EXPO            [ reduce using rule 18 (expr -> expr MINUS expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
 
 
 state 85
 
-    (44) block -> BEGIN END .
+    (19) expr -> expr TIMES expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    ELSE            reduce using rule 44 (block -> BEGIN END .)
-    MAKE            reduce using rule 44 (block -> BEGIN END .)
-    IDENTIFIER      reduce using rule 44 (block -> BEGIN END .)
-    IF              reduce using rule 44 (block -> BEGIN END .)
-    LOG             reduce using rule 44 (block -> BEGIN END .)
-    FOR             reduce using rule 44 (block -> BEGIN END .)
-    $end            reduce using rule 44 (block -> BEGIN END .)
-    END             reduce using rule 44 (block -> BEGIN END .)
+    PLUS            reduce using rule 19 (expr -> expr TIMES expr .)
+    MINUS           reduce using rule 19 (expr -> expr TIMES expr .)
+    TIMES           reduce using rule 19 (expr -> expr TIMES expr .)
+    DIVIDE          reduce using rule 19 (expr -> expr TIMES expr .)
+    MOD             reduce using rule 19 (expr -> expr TIMES expr .)
+    MAKE            reduce using rule 19 (expr -> expr TIMES expr .)
+    IDENTIFIER      reduce using rule 19 (expr -> expr TIMES expr .)
+    IF              reduce using rule 19 (expr -> expr TIMES expr .)
+    LOG             reduce using rule 19 (expr -> expr TIMES expr .)
+    WHILE           reduce using rule 19 (expr -> expr TIMES expr .)
+    FOR             reduce using rule 19 (expr -> expr TIMES expr .)
+    $end            reduce using rule 19 (expr -> expr TIMES expr .)
+    END             reduce using rule 19 (expr -> expr TIMES expr .)
+    RPAREN          reduce using rule 19 (expr -> expr TIMES expr .)
+    GREATER_THAN    reduce using rule 19 (expr -> expr TIMES expr .)
+    GREATER_EQUAL   reduce using rule 19 (expr -> expr TIMES expr .)
+    EQ              reduce using rule 19 (expr -> expr TIMES expr .)
+    LESS_THAN       reduce using rule 19 (expr -> expr TIMES expr .)
+    LESS_EQUAL      reduce using rule 19 (expr -> expr TIMES expr .)
+    NEQ             reduce using rule 19 (expr -> expr TIMES expr .)
+    AND             reduce using rule 19 (expr -> expr TIMES expr .)
+    OR              reduce using rule 19 (expr -> expr TIMES expr .)
+    EXPO            shift and go to state 59
+
+  ! EXPO            [ reduce using rule 19 (expr -> expr TIMES expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+  ! TIMES           [ shift and go to state 56 ]
+  ! DIVIDE          [ shift and go to state 57 ]
+  ! MOD             [ shift and go to state 58 ]
 
 
 state 86
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA . for_range_value block
-    (46) for_range_value -> . IDENTIFIER
-    (47) for_range_value -> . INTEGER_LITERAL
-    (48) for_range_value -> . FLOAT_LITERAL
+    (20) expr -> expr DIVIDE expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    IDENTIFIER      shift and go to state 58
-    INTEGER_LITERAL shift and go to state 60
-    FLOAT_LITERAL   shift and go to state 61
+    PLUS            reduce using rule 20 (expr -> expr DIVIDE expr .)
+    MINUS           reduce using rule 20 (expr -> expr DIVIDE expr .)
+    TIMES           reduce using rule 20 (expr -> expr DIVIDE expr .)
+    DIVIDE          reduce using rule 20 (expr -> expr DIVIDE expr .)
+    MOD             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    MAKE            reduce using rule 20 (expr -> expr DIVIDE expr .)
+    IDENTIFIER      reduce using rule 20 (expr -> expr DIVIDE expr .)
+    IF              reduce using rule 20 (expr -> expr DIVIDE expr .)
+    LOG             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    WHILE           reduce using rule 20 (expr -> expr DIVIDE expr .)
+    FOR             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    $end            reduce using rule 20 (expr -> expr DIVIDE expr .)
+    END             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    RPAREN          reduce using rule 20 (expr -> expr DIVIDE expr .)
+    GREATER_THAN    reduce using rule 20 (expr -> expr DIVIDE expr .)
+    GREATER_EQUAL   reduce using rule 20 (expr -> expr DIVIDE expr .)
+    EQ              reduce using rule 20 (expr -> expr DIVIDE expr .)
+    LESS_THAN       reduce using rule 20 (expr -> expr DIVIDE expr .)
+    LESS_EQUAL      reduce using rule 20 (expr -> expr DIVIDE expr .)
+    NEQ             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    AND             reduce using rule 20 (expr -> expr DIVIDE expr .)
+    OR              reduce using rule 20 (expr -> expr DIVIDE expr .)
+    EXPO            shift and go to state 59
 
-    for_range_value                shift and go to state 90
+  ! EXPO            [ reduce using rule 20 (expr -> expr DIVIDE expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+  ! TIMES           [ shift and go to state 56 ]
+  ! DIVIDE          [ shift and go to state 57 ]
+  ! MOD             [ shift and go to state 58 ]
+
 
 state 87
 
-    (41) if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .
+    (21) expr -> expr MOD expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    MAKE            reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    IDENTIFIER      reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    IF              reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    LOG             reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    FOR             reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    $end            reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
-    END             reduce using rule 41 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    PLUS            reduce using rule 21 (expr -> expr MOD expr .)
+    MINUS           reduce using rule 21 (expr -> expr MOD expr .)
+    TIMES           reduce using rule 21 (expr -> expr MOD expr .)
+    DIVIDE          reduce using rule 21 (expr -> expr MOD expr .)
+    MOD             reduce using rule 21 (expr -> expr MOD expr .)
+    MAKE            reduce using rule 21 (expr -> expr MOD expr .)
+    IDENTIFIER      reduce using rule 21 (expr -> expr MOD expr .)
+    IF              reduce using rule 21 (expr -> expr MOD expr .)
+    LOG             reduce using rule 21 (expr -> expr MOD expr .)
+    WHILE           reduce using rule 21 (expr -> expr MOD expr .)
+    FOR             reduce using rule 21 (expr -> expr MOD expr .)
+    $end            reduce using rule 21 (expr -> expr MOD expr .)
+    END             reduce using rule 21 (expr -> expr MOD expr .)
+    RPAREN          reduce using rule 21 (expr -> expr MOD expr .)
+    GREATER_THAN    reduce using rule 21 (expr -> expr MOD expr .)
+    GREATER_EQUAL   reduce using rule 21 (expr -> expr MOD expr .)
+    EQ              reduce using rule 21 (expr -> expr MOD expr .)
+    LESS_THAN       reduce using rule 21 (expr -> expr MOD expr .)
+    LESS_EQUAL      reduce using rule 21 (expr -> expr MOD expr .)
+    NEQ             reduce using rule 21 (expr -> expr MOD expr .)
+    AND             reduce using rule 21 (expr -> expr MOD expr .)
+    OR              reduce using rule 21 (expr -> expr MOD expr .)
+    EXPO            shift and go to state 59
+
+  ! EXPO            [ reduce using rule 21 (expr -> expr MOD expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+  ! TIMES           [ shift and go to state 56 ]
+  ! DIVIDE          [ shift and go to state 57 ]
+  ! MOD             [ shift and go to state 58 ]
 
 
 state 88
 
-    (42) if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .
+    (22) expr -> expr EXPO expr .
+    (17) expr -> expr . PLUS expr
+    (18) expr -> expr . MINUS expr
+    (19) expr -> expr . TIMES expr
+    (20) expr -> expr . DIVIDE expr
+    (21) expr -> expr . MOD expr
+    (22) expr -> expr . EXPO expr
 
-    MAKE            reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    IDENTIFIER      reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    IF              reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    LOG             reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    FOR             reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    $end            reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
-    END             reduce using rule 42 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    PLUS            reduce using rule 22 (expr -> expr EXPO expr .)
+    MINUS           reduce using rule 22 (expr -> expr EXPO expr .)
+    TIMES           reduce using rule 22 (expr -> expr EXPO expr .)
+    DIVIDE          reduce using rule 22 (expr -> expr EXPO expr .)
+    MOD             reduce using rule 22 (expr -> expr EXPO expr .)
+    MAKE            reduce using rule 22 (expr -> expr EXPO expr .)
+    IDENTIFIER      reduce using rule 22 (expr -> expr EXPO expr .)
+    IF              reduce using rule 22 (expr -> expr EXPO expr .)
+    LOG             reduce using rule 22 (expr -> expr EXPO expr .)
+    WHILE           reduce using rule 22 (expr -> expr EXPO expr .)
+    FOR             reduce using rule 22 (expr -> expr EXPO expr .)
+    $end            reduce using rule 22 (expr -> expr EXPO expr .)
+    END             reduce using rule 22 (expr -> expr EXPO expr .)
+    RPAREN          reduce using rule 22 (expr -> expr EXPO expr .)
+    GREATER_THAN    reduce using rule 22 (expr -> expr EXPO expr .)
+    GREATER_EQUAL   reduce using rule 22 (expr -> expr EXPO expr .)
+    EQ              reduce using rule 22 (expr -> expr EXPO expr .)
+    LESS_THAN       reduce using rule 22 (expr -> expr EXPO expr .)
+    LESS_EQUAL      reduce using rule 22 (expr -> expr EXPO expr .)
+    NEQ             reduce using rule 22 (expr -> expr EXPO expr .)
+    AND             reduce using rule 22 (expr -> expr EXPO expr .)
+    OR              reduce using rule 22 (expr -> expr EXPO expr .)
+    EXPO            shift and go to state 59
+
+  ! EXPO            [ reduce using rule 22 (expr -> expr EXPO expr .) ]
+  ! PLUS            [ shift and go to state 54 ]
+  ! MINUS           [ shift and go to state 55 ]
+  ! TIMES           [ shift and go to state 56 ]
+  ! DIVIDE          [ shift and go to state 57 ]
+  ! MOD             [ shift and go to state 58 ]
 
 
 state 89
 
-    (43) block -> BEGIN statement_list END .
+    (23) expr -> LPAREN expr RPAREN .
 
-    ELSE            reduce using rule 43 (block -> BEGIN statement_list END .)
-    MAKE            reduce using rule 43 (block -> BEGIN statement_list END .)
-    IDENTIFIER      reduce using rule 43 (block -> BEGIN statement_list END .)
-    IF              reduce using rule 43 (block -> BEGIN statement_list END .)
-    LOG             reduce using rule 43 (block -> BEGIN statement_list END .)
-    FOR             reduce using rule 43 (block -> BEGIN statement_list END .)
-    $end            reduce using rule 43 (block -> BEGIN statement_list END .)
-    END             reduce using rule 43 (block -> BEGIN statement_list END .)
+    PLUS            reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    MINUS           reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    TIMES           reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    DIVIDE          reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    MOD             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    EXPO            reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    MAKE            reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    IDENTIFIER      reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    IF              reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    LOG             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    WHILE           reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    FOR             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    $end            reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    END             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    RPAREN          reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    GREATER_THAN    reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    GREATER_EQUAL   reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    EQ              reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    LESS_THAN       reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    LESS_EQUAL      reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    NEQ             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    AND             reduce using rule 23 (expr -> LPAREN expr RPAREN .)
+    OR              reduce using rule 23 (expr -> LPAREN expr RPAREN .)
 
 
 state 90
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value . block
-    (43) block -> . BEGIN statement_list END
-    (44) block -> . BEGIN END
+    (28) comp -> LPAREN comp RPAREN .
 
-    BEGIN           shift and go to state 81
+    RPAREN          reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    GREATER_THAN    reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    GREATER_EQUAL   reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    EQ              reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    LESS_THAN       reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    LESS_EQUAL      reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    NEQ             reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    AND             reduce using rule 28 (comp -> LPAREN comp RPAREN .)
+    OR              reduce using rule 28 (comp -> LPAREN comp RPAREN .)
 
-    block                          shift and go to state 91
 
 state 91
 
-    (45) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .
+    (50) if_statement -> IF LPAREN comp RPAREN THEN . block
+    (51) if_statement -> IF LPAREN comp RPAREN THEN . block ELSE block
+    (52) if_statement -> IF LPAREN comp RPAREN THEN . block ELSE if_statement
+    (53) block -> . BEGIN statement_list END
+    (54) block -> . BEGIN END
 
-    MAKE            reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    IDENTIFIER      reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    IF              reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    LOG             reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    FOR             reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    $end            reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
-    END             reduce using rule 45 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    BEGIN           shift and go to state 104
+
+    block                          shift and go to state 106
+
+state 92
+
+    (29) comp -> comp GREATER_THAN comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    GREATER_THAN    reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    GREATER_EQUAL   reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    EQ              reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    LESS_THAN       reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    LESS_EQUAL      reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    NEQ             reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    AND             reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+    OR              reduce using rule 29 (comp -> comp GREATER_THAN comp .)
+
+  ! GREATER_THAN    [ shift and go to state 65 ]
+  ! GREATER_EQUAL   [ shift and go to state 66 ]
+  ! EQ              [ shift and go to state 67 ]
+  ! LESS_THAN       [ shift and go to state 68 ]
+  ! LESS_EQUAL      [ shift and go to state 69 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 93
+
+    (30) comp -> comp GREATER_EQUAL comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    GREATER_THAN    reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    GREATER_EQUAL   reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    EQ              reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    LESS_THAN       reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    LESS_EQUAL      reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    NEQ             reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    AND             reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+    OR              reduce using rule 30 (comp -> comp GREATER_EQUAL comp .)
+
+  ! GREATER_THAN    [ shift and go to state 65 ]
+  ! GREATER_EQUAL   [ shift and go to state 66 ]
+  ! EQ              [ shift and go to state 67 ]
+  ! LESS_THAN       [ shift and go to state 68 ]
+  ! LESS_EQUAL      [ shift and go to state 69 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 94
+
+    (31) comp -> comp EQ comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 31 (comp -> comp EQ comp .)
+    EQ              reduce using rule 31 (comp -> comp EQ comp .)
+    NEQ             reduce using rule 31 (comp -> comp EQ comp .)
+    AND             reduce using rule 31 (comp -> comp EQ comp .)
+    OR              reduce using rule 31 (comp -> comp EQ comp .)
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+
+  ! GREATER_THAN    [ reduce using rule 31 (comp -> comp EQ comp .) ]
+  ! GREATER_EQUAL   [ reduce using rule 31 (comp -> comp EQ comp .) ]
+  ! LESS_THAN       [ reduce using rule 31 (comp -> comp EQ comp .) ]
+  ! LESS_EQUAL      [ reduce using rule 31 (comp -> comp EQ comp .) ]
+  ! EQ              [ shift and go to state 67 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 95
+
+    (32) comp -> comp LESS_THAN comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    GREATER_THAN    reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    GREATER_EQUAL   reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    EQ              reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    LESS_THAN       reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    LESS_EQUAL      reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    NEQ             reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    AND             reduce using rule 32 (comp -> comp LESS_THAN comp .)
+    OR              reduce using rule 32 (comp -> comp LESS_THAN comp .)
+
+  ! GREATER_THAN    [ shift and go to state 65 ]
+  ! GREATER_EQUAL   [ shift and go to state 66 ]
+  ! EQ              [ shift and go to state 67 ]
+  ! LESS_THAN       [ shift and go to state 68 ]
+  ! LESS_EQUAL      [ shift and go to state 69 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 96
+
+    (33) comp -> comp LESS_EQUAL comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    GREATER_THAN    reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    GREATER_EQUAL   reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    EQ              reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    LESS_THAN       reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    LESS_EQUAL      reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    NEQ             reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    AND             reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+    OR              reduce using rule 33 (comp -> comp LESS_EQUAL comp .)
+
+  ! GREATER_THAN    [ shift and go to state 65 ]
+  ! GREATER_EQUAL   [ shift and go to state 66 ]
+  ! EQ              [ shift and go to state 67 ]
+  ! LESS_THAN       [ shift and go to state 68 ]
+  ! LESS_EQUAL      [ shift and go to state 69 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 97
+
+    (34) comp -> comp NEQ comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 34 (comp -> comp NEQ comp .)
+    EQ              reduce using rule 34 (comp -> comp NEQ comp .)
+    NEQ             reduce using rule 34 (comp -> comp NEQ comp .)
+    AND             reduce using rule 34 (comp -> comp NEQ comp .)
+    OR              reduce using rule 34 (comp -> comp NEQ comp .)
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+
+  ! GREATER_THAN    [ reduce using rule 34 (comp -> comp NEQ comp .) ]
+  ! GREATER_EQUAL   [ reduce using rule 34 (comp -> comp NEQ comp .) ]
+  ! LESS_THAN       [ reduce using rule 34 (comp -> comp NEQ comp .) ]
+  ! LESS_EQUAL      [ reduce using rule 34 (comp -> comp NEQ comp .) ]
+  ! EQ              [ shift and go to state 67 ]
+  ! NEQ             [ shift and go to state 70 ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 98
+
+    (36) comp -> comp AND comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 36 (comp -> comp AND comp .)
+    AND             reduce using rule 36 (comp -> comp AND comp .)
+    OR              reduce using rule 36 (comp -> comp AND comp .)
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
+
+  ! GREATER_THAN    [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! GREATER_EQUAL   [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! EQ              [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! LESS_THAN       [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! LESS_EQUAL      [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! NEQ             [ reduce using rule 36 (comp -> comp AND comp .) ]
+  ! AND             [ shift and go to state 71 ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 99
+
+    (37) comp -> comp OR comp .
+    (29) comp -> comp . GREATER_THAN comp
+    (30) comp -> comp . GREATER_EQUAL comp
+    (31) comp -> comp . EQ comp
+    (32) comp -> comp . LESS_THAN comp
+    (33) comp -> comp . LESS_EQUAL comp
+    (34) comp -> comp . NEQ comp
+    (36) comp -> comp . AND comp
+    (37) comp -> comp . OR comp
+
+    RPAREN          reduce using rule 37 (comp -> comp OR comp .)
+    OR              reduce using rule 37 (comp -> comp OR comp .)
+    GREATER_THAN    shift and go to state 65
+    GREATER_EQUAL   shift and go to state 66
+    EQ              shift and go to state 67
+    LESS_THAN       shift and go to state 68
+    LESS_EQUAL      shift and go to state 69
+    NEQ             shift and go to state 70
+    AND             shift and go to state 71
+
+  ! GREATER_THAN    [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! GREATER_EQUAL   [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! EQ              [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! LESS_THAN       [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! LESS_EQUAL      [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! NEQ             [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! AND             [ reduce using rule 37 (comp -> comp OR comp .) ]
+  ! OR              [ shift and go to state 72 ]
+
+
+state 100
+
+    (48) log_value -> log_value PLUS STRING_LITERAL .
+
+    RPAREN          reduce using rule 48 (log_value -> log_value PLUS STRING_LITERAL .)
+    PLUS            reduce using rule 48 (log_value -> log_value PLUS STRING_LITERAL .)
+
+
+state 101
+
+    (47) log_value -> STRING_LITERAL PLUS log_value .
+    (48) log_value -> log_value . PLUS STRING_LITERAL
+
+    RPAREN          reduce using rule 47 (log_value -> STRING_LITERAL PLUS log_value .)
+    PLUS            reduce using rule 47 (log_value -> STRING_LITERAL PLUS log_value .)
+
+  ! PLUS            [ shift and go to state 75 ]
+
+
+state 102
+
+    (49) log_value -> expr PLUS STRING_LITERAL .
+
+    RPAREN          reduce using rule 49 (log_value -> expr PLUS STRING_LITERAL .)
+    PLUS            reduce using rule 49 (log_value -> expr PLUS STRING_LITERAL .)
+
+
+state 103
+
+    (59) while_statement -> WHILE LPAREN comp RPAREN block .
+
+    MAKE            reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    IDENTIFIER      reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    IF              reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    LOG             reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    WHILE           reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    FOR             reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    $end            reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+    END             reduce using rule 59 (while_statement -> WHILE LPAREN comp RPAREN block .)
+
+
+state 104
+
+    (53) block -> BEGIN . statement_list END
+    (54) block -> BEGIN . END
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement statement_list
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . compound_assignment
+    (7) statement -> . if_statement
+    (8) statement -> . log_statement
+    (9) statement -> . while_statement
+    (10) statement -> . for_statement
+    (11) declaration -> . MAKE IDENTIFIER EQUALS expr
+    (12) assignment -> . IDENTIFIER EQUALS expr
+    (13) compound_assignment -> . IDENTIFIER PLUS_EQUAL expr
+    (14) compound_assignment -> . IDENTIFIER SUB_EQUAL expr
+    (15) compound_assignment -> . IDENTIFIER MUL_EQUAL expr
+    (16) compound_assignment -> . IDENTIFIER DIV_EQUAL expr
+    (50) if_statement -> . IF LPAREN comp RPAREN THEN block
+    (51) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
+    (52) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
+    (40) log_statement -> . LOG LPAREN log_value RPAREN
+    (59) while_statement -> . WHILE LPAREN comp RPAREN block
+    (55) for_statement -> . FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block
+
+    END             shift and go to state 108
+    MAKE            shift and go to state 11
+    IDENTIFIER      shift and go to state 12
+    IF              shift and go to state 13
+    LOG             shift and go to state 14
+    WHILE           shift and go to state 15
+    FOR             shift and go to state 16
+
+    statement_list                 shift and go to state 107
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    compound_assignment            shift and go to state 6
+    if_statement                   shift and go to state 7
+    log_statement                  shift and go to state 8
+    while_statement                shift and go to state 9
+    for_statement                  shift and go to state 10
+
+state 105
+
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value COMMA . for_range_value COMMA for_range_value block
+    (56) for_range_value -> . IDENTIFIER
+    (57) for_range_value -> . INTEGER_LITERAL
+    (58) for_range_value -> . FLOAT_LITERAL
+
+    IDENTIFIER      shift and go to state 79
+    INTEGER_LITERAL shift and go to state 81
+    FLOAT_LITERAL   shift and go to state 82
+
+    for_range_value                shift and go to state 109
+
+state 106
+
+    (50) if_statement -> IF LPAREN comp RPAREN THEN block .
+    (51) if_statement -> IF LPAREN comp RPAREN THEN block . ELSE block
+    (52) if_statement -> IF LPAREN comp RPAREN THEN block . ELSE if_statement
+
+    MAKE            reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    IDENTIFIER      reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    IF              reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    LOG             reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    WHILE           reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    FOR             reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    $end            reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    END             reduce using rule 50 (if_statement -> IF LPAREN comp RPAREN THEN block .)
+    ELSE            shift and go to state 110
+
+
+state 107
+
+    (53) block -> BEGIN statement_list . END
+
+    END             shift and go to state 111
+
+
+state 108
+
+    (54) block -> BEGIN END .
+
+    MAKE            reduce using rule 54 (block -> BEGIN END .)
+    IDENTIFIER      reduce using rule 54 (block -> BEGIN END .)
+    IF              reduce using rule 54 (block -> BEGIN END .)
+    LOG             reduce using rule 54 (block -> BEGIN END .)
+    WHILE           reduce using rule 54 (block -> BEGIN END .)
+    FOR             reduce using rule 54 (block -> BEGIN END .)
+    $end            reduce using rule 54 (block -> BEGIN END .)
+    END             reduce using rule 54 (block -> BEGIN END .)
+    ELSE            reduce using rule 54 (block -> BEGIN END .)
+
+
+state 109
+
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value . COMMA for_range_value block
+
+    COMMA           shift and go to state 112
+
+
+state 110
+
+    (51) if_statement -> IF LPAREN comp RPAREN THEN block ELSE . block
+    (52) if_statement -> IF LPAREN comp RPAREN THEN block ELSE . if_statement
+    (53) block -> . BEGIN statement_list END
+    (54) block -> . BEGIN END
+    (50) if_statement -> . IF LPAREN comp RPAREN THEN block
+    (51) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE block
+    (52) if_statement -> . IF LPAREN comp RPAREN THEN block ELSE if_statement
+
+    BEGIN           shift and go to state 104
+    IF              shift and go to state 13
+
+    block                          shift and go to state 113
+    if_statement                   shift and go to state 114
+
+state 111
+
+    (53) block -> BEGIN statement_list END .
+
+    MAKE            reduce using rule 53 (block -> BEGIN statement_list END .)
+    IDENTIFIER      reduce using rule 53 (block -> BEGIN statement_list END .)
+    IF              reduce using rule 53 (block -> BEGIN statement_list END .)
+    LOG             reduce using rule 53 (block -> BEGIN statement_list END .)
+    WHILE           reduce using rule 53 (block -> BEGIN statement_list END .)
+    FOR             reduce using rule 53 (block -> BEGIN statement_list END .)
+    $end            reduce using rule 53 (block -> BEGIN statement_list END .)
+    END             reduce using rule 53 (block -> BEGIN statement_list END .)
+    ELSE            reduce using rule 53 (block -> BEGIN statement_list END .)
+
+
+state 112
+
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA . for_range_value block
+    (56) for_range_value -> . IDENTIFIER
+    (57) for_range_value -> . INTEGER_LITERAL
+    (58) for_range_value -> . FLOAT_LITERAL
+
+    IDENTIFIER      shift and go to state 79
+    INTEGER_LITERAL shift and go to state 81
+    FLOAT_LITERAL   shift and go to state 82
+
+    for_range_value                shift and go to state 115
+
+state 113
+
+    (51) if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .
+
+    MAKE            reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    IDENTIFIER      reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    IF              reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    LOG             reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    WHILE           reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    FOR             reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    $end            reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+    END             reduce using rule 51 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE block .)
+
+
+state 114
+
+    (52) if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .
+
+    MAKE            reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    IDENTIFIER      reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    IF              reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    LOG             reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    WHILE           reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    FOR             reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    $end            reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+    END             reduce using rule 52 (if_statement -> IF LPAREN comp RPAREN THEN block ELSE if_statement .)
+
+
+state 115
+
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value . block
+    (53) block -> . BEGIN statement_list END
+    (54) block -> . BEGIN END
+
+    BEGIN           shift and go to state 104
+
+    block                          shift and go to state 116
+
+state 116
+
+    (55) for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .
+
+    MAKE            reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    IDENTIFIER      reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    IF              reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    LOG             reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    WHILE           reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    FOR             reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    $end            reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
+    END             reduce using rule 55 (for_statement -> FOR IDENTIFIER IN for_range_value COMMA for_range_value COMMA for_range_value block .)
 
 WARNING: 
 WARNING: Conflicts:
 WARNING: 
-WARNING: shift/reduce conflict for PLUS in state 31 resolved as shift
-WARNING: shift/reduce conflict for PLUS in state 36 resolved as shift
-WARNING: reduce/reduce conflict in state 32 resolved using rule (expr -> INTEGER_LITERAL)
-WARNING: rejected rule (log_value -> INTEGER_LITERAL) in state 32
-WARNING: reduce/reduce conflict in state 33 resolved using rule (expr -> FLOAT_LITERAL)
-WARNING: rejected rule (log_value -> FLOAT_LITERAL) in state 33
-WARNING: reduce/reduce conflict in state 34 resolved using rule (expr -> IDENTIFIER)
-WARNING: rejected rule (log_value -> IDENTIFIER) in state 34
+WARNING: shift/reduce conflict for PLUS in state 45 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 50 resolved as shift
+WARNING: shift/reduce conflict for RPAREN in state 63 resolved as shift
+WARNING: reduce/reduce conflict in state 46 resolved using rule (expr -> INTEGER_LITERAL)
+WARNING: rejected rule (log_value -> INTEGER_LITERAL) in state 46
+WARNING: reduce/reduce conflict in state 47 resolved using rule (expr -> FLOAT_LITERAL)
+WARNING: rejected rule (log_value -> FLOAT_LITERAL) in state 47
+WARNING: reduce/reduce conflict in state 48 resolved using rule (expr -> IDENTIFIER)
+WARNING: rejected rule (log_value -> IDENTIFIER) in state 48
 WARNING: Rule (log_value -> INTEGER_LITERAL) is never reduced
 WARNING: Rule (log_value -> FLOAT_LITERAL) is never reduced
 WARNING: Rule (log_value -> IDENTIFIER) is never reduced
