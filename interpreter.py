@@ -112,6 +112,20 @@ class Interpreter:
         value = self.visit(expr_ast)
         self.assign(var_name, value)
 
+    def visit_compound_assignment(self, node):
+        var_name, op = node[1:-1]
+        value = self.visit(node[-1])
+        var_value = self.lookup(var_name)
+
+        if op == "+=":
+            self.assign(var_name, var_value + value)
+        elif op == "-=":
+            self.assign(var_name, var_value - value)
+        elif op == "*=":
+            self.assign(var_name, var_value * value)
+        elif op == "/=":
+            self.assign(var_name, var_value / value)
+
     def visit_binop(self, node):
         """
         Visits a 'binop' node to perform binary arithmetic operations.
@@ -155,6 +169,19 @@ class Interpreter:
         if not isinstance(value, (int, float)):
             raise TypeError(f"Unsupported type for unary minus: {type(value).__name__}")
         return -value
+
+    def visit_not(self, node):
+        comp = self.visit(node[1])
+        return not comp
+
+    def visit_logical(self, node):
+        op = node[1]
+        comps = [self.visit(comp) for comp in node[2:]]
+
+        if op == "and":
+            return comps[0] and comps[1]
+        elif op == "or":
+            return comps[0] or comps[1]
 
     def visit_comparison(self, node):
         """
@@ -266,6 +293,16 @@ class Interpreter:
             # Exit block scope
             self.scope_stack.pop()
 
+    def visit_while_loop(self, node):
+        condition, block = node[1:]
+        self.scope_stack.append({})
+
+        try:
+            while self.visit(condition):
+                self.visit(block)
+        finally:
+            self.scope_stack.pop()
+
     def visit_for_loop(self, node):
         """
         Visits a 'for_loop' node to execute the loop.
@@ -287,14 +324,12 @@ class Interpreter:
         self.scope_stack.append({})
         try:
             current_val = start_val
-            while (step_val > 0 and current_val < end_val) or \
-                  (step_val < 0 and current_val > end_val):
+            while (step_val > 0 and current_val <= end_val) or (step_val < 0 and current_val >= end_val):
                 self.scope_stack[-1][iterator_id] = current_val # Assign current loop value to iterator variable
                 self.visit(loop_block_ast) # Execute the block
                 current_val += step_val
         finally:
             self.scope_stack.pop()
-
 
 # --- Example Usage ---
 if __name__ == '__main__':
@@ -306,7 +341,7 @@ if __name__ == '__main__':
     log("Result of arithmetic:")
     log(result) # Expected: 10 + 11 / 5 = 10 + 2.2 = 12.2
 
-    
+
     """
 
     # Use the lexer from lexer.py
